@@ -57,6 +57,10 @@
         .pair img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 2px; }
         .reveal .pair .img-slot.is-empty::before { min-height: 150px; }
         .pair figcaption { font-size: 0.85em; color: var(--sl-muted, #778); text-align: center; }
+        .ref { font-size: .62em; vertical-align: super; color: var(--sl-muted, #778); font-weight: 400; margin-left: 2px; }
+        .refs { font-size: 0.34em !important; line-height: 1.35; }
+        .refs ol { margin: 0; padding-left: 26px; }
+        .refs li { margin-bottom: 4px; }
     </style>
 </head>
 
@@ -114,7 +118,7 @@
                         <tr class="highlight">
                             <td><strong>YOLOv11-M</strong></td>
                             <td>Phát hiện (khung chữ nhật), mạng tích chập</td>
-                            <td rowspan="3">REAL-Colon, video đầy đủ<br><span class="text-light">TRUE-Colon, MICCAI 2026</span></td>
+                            <td rowspan="3">REAL-Colon, video đầy đủ <span class="ref">[9]</span><br><span class="text-light">TRUE-Colon, MICCAI 2026 <span class="ref">[10]</span></span></td>
                             <td>0,05</td>
                         </tr>
                         <tr>
@@ -128,7 +132,7 @@
                             <td>0,30</td>
                         </tr>
                         <tr>
-                            <td><strong>Polyp-PVT</strong></td>
+                            <td><strong>Polyp-PVT</strong> <span class="ref">[11]</span></td>
                             <td>Tô vùng polyp, transformer</td>
                             <td>1.450 ảnh tĩnh (Kvasir + ClinicDB)</td>
                             <td>0,5 <span class="text-light">(em chọn)</span></td>
@@ -173,7 +177,7 @@
                     <h2>Polyp thật trông thế nào</h2>
                     <figure class="img-slot img-slot--wide" data-src="img/polyp/real_polyps.jpg">
                         <img src="img/polyp/real_polyps.jpg" alt="Ba polyp thật trong video REAL-Colon 001-001">
-                        <figcaption>Ba polyp trong một ca nội soi thật (REAL-Colon 001-001, CC BY 4.0)</figcaption>
+                        <figcaption>Ba polyp trong một ca nội soi thật (REAL-Colon 001-001, CC BY 4.0) <span class="ref">[9]</span></figcaption>
                     </figure>
                     <div class="cols" style="margin-top: 8px;">
                         <figure class="img-slot img-slot--sm" style="flex: 0 0 30%;" data-src="img/polyp/ours_old_0233.jpg">
@@ -203,7 +207,7 @@
 
                 <section>
                     <h2>ACRIN ghi loại của từng polyp</h2>
-                    <h3>Hồ sơ giải phẫu bệnh của thử nghiệm: biết polyp nào phải trông thế nào.</h3>
+                    <h3>Hồ sơ giải phẫu bệnh của thử nghiệm ACRIN 6664 <span class="ref">[6, 7]</span>: biết polyp nào phải trông thế nào. Phân loại theo WHO <span class="ref">[4]</span>.</h3>
                     <table class="data-table" style="font-size: 0.46em;">
                         <tr>
                             <th style="width: 25%;">Loại</th>
@@ -241,12 +245,12 @@
                             <td>đã là ung thư</td>
                         </tr>
                     </table>
-                    <p class="mini-note">U tuyến ≥ 10 mm, hoặc có thành phần nhung mao, hoặc loạn sản độ cao, gọi là "u tuyến tiến triển": nhóm cần phát hiện nhất.</p>
+                    <p class="mini-note">U tuyến ≥ 10 mm, hoặc có thành phần nhung mao, hoặc loạn sản độ cao, gọi là "u tuyến tiến triển": nhóm cần phát hiện nhất <span class="ref">[5]</span>.</p>
                     <aside class="notes">Mã loại nằm ở cột thứ 5 của mỗi tổn thương trong bảng tính ACRIN; chú giải lấy từ trang TCIA. Kích thước thường gặp khớp với số liệu ACRIN: 59 trên 89 polyp tăng sản dưới 6 mm, 10 trên 16 u tuyến nhung mao–ống từ 10 mm trở lên. Chi tiết trong POLYP-HISTOLOGY.md.</aside>
                 </section>
 
                 <section>
-                    <h2>Bề mặt polyp nhìn gần: phân loại Kudo</h2>
+                    <h2>Bề mặt polyp nhìn gần: phân loại Kudo <span class="ref">[1, 2]</span></h2>
                     <figure class="img-slot" data-src="img/polyp/kudo.svg" style="margin: 6px 0 0;">
                         <img src="img/polyp/kudo.svg" alt="Sáu kiểu lỗ tuyến trên bề mặt polyp theo Kudo, kèm polyp của em ứng với từng kiểu" style="max-height: 430px;">
                     </figure>
@@ -254,7 +258,7 @@
                         <p>Lỗ tuyến chỉ khoảng <strong>0,1 mm</strong>: bác sĩ thấy rõ khi <strong>phóng đại và phun thuốc nhuộm</strong>.
                             Ở khoảng cách soi thường (như video của em và REAL-Colon) chỉ thấy nếp và hạt to hơn, nên em vẽ nếp cuộn cách nhau ~0,7 mm.</p>
                     </div>
-                    <p class="mini-note">Hình em tự vẽ theo mô tả của Kudo và cs. (J Clin Pathol 1994; Gastrointest Endosc 1996).</p>
+                    <p class="mini-note">Hình em tự vẽ theo phân loại Kudo <span class="ref">[1, 2]</span>.</p>
                     <aside class="notes">Kiểu I là niêm mạc thường, II là polyp tăng sản, IIIS là u tuyến lõm nhỏ, IIIL là u tuyến ống, IV là u tuyến nhung mao–ống, V là nghi ung thư. Polyp 0233 của em là kiểu IV. Nếu sau này làm cảnh cận ở khoảng cách soi phóng đại thì các kiểu này mới là chuẩn để so trực tiếp.</aside>
                 </section>
 
@@ -267,7 +271,7 @@
                                 <figure class="img-slot" data-src="img/polyp/inspect_0233_110.jpg"><img src="img/polyp/inspect_0233_110.jpg" alt="Polyp 0233 em dựng"><figcaption>Của em · 0233</figcaption></figure>
                             </div>
                             <h4>U tuyến nhung mao–ống</h4>
-                            <p>Chia thùy, <strong>nếp cuộn như não</strong> (Kudo IV), không có mạch máu thành ruột. Ảnh thật: nếp
+                            <p>Chia thùy, <strong>nếp cuộn như não</strong> (Kudo IV <span class="ref">[1]</span>), không có mạch máu thành ruột. Ảnh thật: nếp
                                 <strong>nhỏ và dày hơn</strong> nhiều so với của em.</p>
                         </div>
                         <div class="card c-teal">
@@ -276,7 +280,7 @@
                                 <figure class="img-slot" data-src="img/polyp/ours_new_0671.jpg"><img src="img/polyp/ours_new_0671.jpg" alt="Polyp 0671 em dựng"><figcaption>Của em · 0671</figcaption></figure>
                             </div>
                             <h4>U tuyến ống</h4>
-                            <p>Vòm, có cuống khi to. Rãnh dài nhỏ (Kudo IIIL), mạch nâu quanh các cấu trúc trắng (NICE 2).</p>
+                            <p>Vòm, có cuống khi to. Rãnh dài nhỏ (Kudo IIIL <span class="ref">[1]</span>), mạch nâu quanh các cấu trúc trắng (NICE 2 <span class="ref">[3]</span>).</p>
                         </div>
                     </div>
                     <p class="mini-note">Ảnh thật u tuyến nhung mao–ống: (nguồn: điền sau).</p>
@@ -396,7 +400,7 @@
                                 <li><strong>Thêm đại tràng có nhiều loại bệnh</strong>, khớp với ACRIN: 60 tổn thương ở 22 bệnh nhân
                                     có đại tràng 3D</li>
                                 <li>Polyp nhỏ &lt; 6 mm: đặt theo đúng đoạn, kích thước, loại ACRIN ghi</li>
-                                <li>Đo <strong>điểm chân thực KID</strong>: mỗi thay đổi đều có số trước / sau</li>
+                                <li>Đo <strong>điểm chân thực KID</strong> <span class="ref">[13]</span> (kèm FID <span class="ref">[12]</span>): mỗi thay đổi đều có số trước / sau</li>
                                 <li>Thêm hiệu ứng ống soi sau khi render (vài giây / khung, không render lại)</li>
                                 <li>Render bản cuối trên máy A5000</li>
                             </ul>
@@ -421,6 +425,35 @@
                         Câu thứ nhất quyết định tốc độ: trên Mac, 10 đại tràng mất khoảng <strong>2 ngày máy chạy liên tục</strong>.
                     </div>
                 </section>
+            </section>
+
+            <section>
+                <h2>Tài liệu tham khảo</h2>
+                <div class="two-col refs">
+                    <div>
+                        <h4>Y khoa: phân loại polyp</h4>
+                        <ol>
+                            <li value="1">Kudo S, Hirota S, Nakajima T, và cs. Colorectal tumours and pit pattern. <em>J Clin Pathol</em>. 1994;47(10):880–885.</li>
+                            <li value="2">Kudo S, Tamura S, Nakajima T, và cs. Diagnosis of colorectal tumorous lesions by magnifying endoscopy. <em>Gastrointest Endosc</em>. 1996;44(1):8–14.</li>
+                            <li value="3">Hewett DG, Kaltenbach T, Sano Y, và cs. Validation of a simple classification system for endoscopic diagnosis of small colorectal polyps using narrow-band imaging (NICE). <em>Gastroenterology</em>. 2012;143(3):599–607.</li>
+                            <li value="4">WHO Classification of Tumours Editorial Board. <em>Digestive System Tumours</em>, 5th ed. Lyon: IARC; 2019.</li>
+                            <li value="5">Gupta S, Lieberman D, Anderson JC, và cs. Recommendations for follow-up after colonoscopy and polypectomy: US Multi-Society Task Force. <em>Gastroenterology</em>. 2020;158(4):1131–1153.</li>
+                            <li value="6">Johnson CD, Chen MH, Toledano AY, và cs. Accuracy of CT colonography for detection of large adenomas and cancers (ACRIN 6664). <em>N Engl J Med</em>. 2008;359(12):1207–1217.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4>Dữ liệu, mô hình, chỉ số</h4>
+                        <ol>
+                            <li value="7">Smith K, Clark K, Bennett W, và cs. Data from CT_COLONOGRAPHY. The Cancer Imaging Archive; 2015. doi:10.7937/K9/TCIA.2015.NWTESAY1</li>
+                            <li value="8">Finocchiaro và cs. HQColon. <em>Sci Data</em>. 2026. doi:10.1038/s41597-025-06518-z</li>
+                            <li value="9">Biffi C, Antonelli G, Bernhofer S, và cs. REAL-Colon: a dataset for developing real-world AI applications in colonoscopy. <em>Sci Data</em>. 2024;11:539. doi:10.1038/s41597-024-03359-0</li>
+                            <li value="10">Doerrich S, Schwab AF, Di Salvo F, và cs. TRUE-Colon: exposing a consistent transfer asymmetry in real-time polyp detection. MICCAI 2026 EndoLINA. arXiv:2608.13711</li>
+                            <li value="11">Dong B, Wang W, Fan DP, và cs. Polyp-PVT: polyp segmentation with pyramid vision transformers. <em>CAAI Artif Intell Res</em>. 2023;2:9150015.</li>
+                            <li value="12">Heusel M, Ramsauer H, Unterthiner T, và cs. GANs trained by a two time-scale update rule converge to a local Nash equilibrium (FID). NeurIPS 2017.</li>
+                            <li value="13">Bińkowski M, Sutherland DJ, Arbel M, Gretton A. Demystifying MMD GANs (KID). ICLR 2018.</li>
+                        </ol>
+                    </div>
+                </div>
             </section>
 
             <!-- ─── KẾT ─── -->
