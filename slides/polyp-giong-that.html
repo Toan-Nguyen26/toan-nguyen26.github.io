@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <title>Báo cáo tiến độ — Polyp trong video có giống thật không?</title>
+    <link rel="stylesheet" href="revealjs/dist/reset.css" />
+    <link rel="stylesheet" href="revealjs/dist/reveal.css" />
+    <link rel="stylesheet" href="revealjs/dist/theme/white.css" />
+    <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="slide-style.css" />
+    <link rel="stylesheet" href="intro-style.css" />
+    <style>
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.44em; margin-top: 10px; }
+        .data-table th, .data-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, .1); vertical-align: top; }
+        .data-table th { font-weight: 600; color: var(--sl-muted, #667); font-size: .92em; letter-spacing: .02em; text-transform: uppercase; }
+        .data-table td.yes { color: #2e8b57; font-weight: 700; }
+        .data-table td.no { color: #c0392b; font-weight: 700; }
+        .data-table tr.highlight td { background: rgba(217, 131, 36, .08); }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .mini-note { font-size: 0.4em; color: var(--sl-muted, #778); text-align: center; margin-top: 6px; }
+        .diff { display: inline-block; font-size: .82em; font-weight: 700; border-radius: 5px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+        .diff.done { background: rgba(46, 139, 87, .14); color: #2e8b57; }
+        .diff.med { background: rgba(217, 131, 36, .16); color: #b96d18; }
+        .diff.hard { background: rgba(192, 57, 43, .13); color: #c0392b; }
+        .ask-box { margin-top: 18px; padding: 16px 20px; border-radius: 12px; border-left: 5px solid var(--sl-orange, #d98324); background: rgba(217, 131, 36, .09); font-size: 0.5em; line-height: 1.5; }
+        .two-col { display: flex; gap: 18px; margin-top: 14px; font-size: 0.46em; text-align: left; }
+        .two-col > div { flex: 1; background: rgba(0, 0, 0, .035); border-radius: 10px; padding: 12px 15px; }
+        .two-col h4 { margin: 0 0 8px; font-size: 1.05em; }
+        .two-col ul { margin: 0; padding-left: 18px; }
+        .two-col li { margin-bottom: 5px; }
+        .have { border-left: 4px solid #2e8b57; }
+        .havenot { border-left: 4px solid #c0392b; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; font-size: 0.5em; }
+        .stat b { display: block; font-size: 2.1em; line-height: 1.1; color: var(--sl-ink); }
+        .stat b.hot { color: var(--sl-orange); }
+        .stat b.good { color: #2e8b57; }
+        .stat b.bad { color: #c0392b; }
+        .stat span { color: var(--sl-muted); }
+        .reveal .img-slot--wide img { max-height: 215px; width: auto; }
+        .reveal .img-slot--pic img { max-height: 300px; }
+        .reveal .img-slot--sm img { max-height: 200px; }
+        .pic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+        .pic-grid figure { margin: 0; }
+        .pic-grid img { width: 100%; border-radius: 8px; }
+        .pic-grid figcaption { font-size: 0.36em; color: var(--sl-muted, #778); text-align: center; margin-top: 4px; }
+        .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; text-align: left; }
+        .type-grid .card { font-size: 0.42em; }
+        .type-grid img { width: 100%; border-radius: 8px; margin-bottom: 6px; }
+        .type-grid .empty-pic { height: 150px; border-radius: 8px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .05); color: var(--sl-muted, #778); }
+        .arrow { font-size: 1.6em; color: var(--sl-orange, #d98324); align-self: center; }
+        .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+        .pair figure { margin: 0; }
+        .pair img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 2px; }
+        .reveal .pair .img-slot.is-empty::before { min-height: 150px; }
+        .pair figcaption { font-size: 0.85em; color: var(--sl-muted, #778); text-align: center; }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ═══════════ TRANG BÌA ═══════════ -->
+            <section class="title-slide">
+                <h1>Báo cáo tiến độ</h1>
+                <p class="title-sub">Polyp trong video dựng có giống polyp thật không?</p>
+                <p class="title-host">
+                    <strong>Nguyễn Hải Toàn</strong><br>
+                    <span class="text-light">Kính gửi: TS. Mai Thanh Thái &amp; PGS.TS. Hoàng Văn Xiêm</span>
+                </p>
+                <aside class="notes">Hai tuần này xoay quanh một câu hỏi: video em dựng có đủ giống video nội soi thật để một mô hình AI đã học trên video thật nhận ra polyp không. Lần đầu thì không. Bài này là em đi tìm lý do và sửa.</aside>
+            </section>
+
+            <!-- ─── ĐÃ LÀM ─── -->
+            <section>
+                <h2>Thời gian vừa qua đã làm được gì</h2>
+                <div class="card-grid card-grid--3" style="margin-top: 18px;">
+                    <div class="card c-purple">
+                        <h4>1. Tải các mô hình về</h4>
+                        <p>Bốn mô hình phát hiện polyp đã công bố, học trên video nội soi thật. Chạy thẳng trên video của em.</p>
+                    </div>
+                    <div class="card c-teal">
+                        <h4>2. Render lại, thêm một đại tràng</h4>
+                        <p>Render lại 0233, thêm đại tràng 0671. Mỗi ca có video bay qua và video soi kỹ polyp.</p>
+                    </div>
+                    <div class="card c-orange">
+                        <h4>3. Làm cho giống thật hơn</h4>
+                        <p>Polyp vẽ đúng loại, ống soi dừng lại nhìn polyp, độ sáng tự động như ống soi thật.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ PHẦN 1 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 1</p>
+                    <h2>Thử bằng mô hình có sẵn</h2>
+                </section>
+
+                <section>
+                    <h2>Các mô hình đã lấy về</h2>
+                    <h3>Dùng nguyên trọng số đã công bố, không huấn luyện lại. Em mới đọc lướt các bài gốc.</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th style="width: 18%;">Mô hình</th>
+                            <th style="width: 30%;">Loại</th>
+                            <th style="width: 32%;">Học trên</th>
+                            <th>Ngưỡng công bố</th>
+                        </tr>
+                        <tr class="highlight">
+                            <td><strong>YOLOv11-M</strong></td>
+                            <td>Phát hiện (khung chữ nhật), mạng tích chập</td>
+                            <td rowspan="3">REAL-Colon, video đầy đủ<br><span class="text-light">TRUE-Colon, MICCAI 2026</span></td>
+                            <td>0,05</td>
+                        </tr>
+                        <tr>
+                            <td><strong>YOLOv8-M</strong></td>
+                            <td>Phát hiện, mạng tích chập</td>
+                            <td>0,06</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RT-DETR-L</strong></td>
+                            <td>Phát hiện, transformer</td>
+                            <td>0,30</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polyp-PVT</strong></td>
+                            <td>Tô vùng polyp, transformer</td>
+                            <td>1.450 ảnh tĩnh (Kvasir + ClinicDB)</td>
+                            <td>0,5 <span class="text-light">(em chọn)</span></td>
+                        </tr>
+                    </table>
+                    <div class="callout">
+                        <p><strong>Đo gì:</strong> trong các khung polyp thật sự lọt vào ống kính (không bị nếp gấp che),
+                            mô hình đặt khung lên polyp ở bao nhiêu khung, và điểm tin cậy cao nhất là bao nhiêu.</p>
+                    </div>
+                    <aside class="notes">Vị trí polyp trên ảnh tính được chính xác vì em biết tư thế camera ở mọi khung. Em kiểm tra cả đường nhìn: khung nào polyp nằm sau nếp gấp thì không tính. Ngưỡng là ngưỡng các tác giả công bố.</aside>
+                </section>
+
+                <section>
+                    <h2>Lần đầu: video của em thua xa</h2>
+                    <div class="cols">
+                        <figure class="img-slot img-slot--pic" data-src="img/polyp/real_detected.jpg">
+                            <img src="img/polyp/real_detected.jpg" alt="Khung video thật, mô hình đặt khung cam lên polyp với điểm 0,88">
+                            <figcaption><strong>Video thật</strong> 001-001: <span style="color:#2e8b57">xanh</span> bác sĩ đánh dấu,
+                                <span style="color:#d98324">cam</span> mô hình, điểm 0,88</figcaption>
+                        </figure>
+                        <figure class="img-slot img-slot--pic" data-src="img/polyp/ours_old_0233_video.jpg">
+                            <img src="img/polyp/ours_old_0233_video.jpg" alt="Khung video của em, polyp 0233 khoanh vàng, mô hình không đặt khung nào">
+                            <figcaption><strong>Video của em</strong> 0233: polyp 18 mm (vòng vàng), mô hình không thấy gì</figcaption>
+                        </figure>
+                    </div>
+                    <div class="stat-grid" style="margin-top: 10px;">
+                        <div class="stat"><b class="good">0,88 · 92%</b><span>video thật: điểm cao nhất · khung có polyp bị bắt (3/3 polyp)</span></div>
+                        <div class="stat"><b class="bad">0,007 · 0%</b><span>video của em: điểm cao nhất · khung bị bắt (YOLOv11)</span></div>
+                    </div>
+                    <aside class="notes">Video 001-001 nằm trong tập huấn luyện của TRUE-Colon nên 0,88 là trường hợp dễ nhất cho mô hình; dù vậy khoảng cách vẫn quá lớn. Ngưỡng của YOLOv11 là 0,05: polyp của em cao nhất chỉ được 0,007. Tỉ lệ báo nhầm trên khung không có polyp của em là 2,7%, bình thường.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 2 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 2</p>
+                    <h2>Vì sao: polyp của em không giống polyp</h2>
+                </section>
+
+                <section>
+                    <h2>Polyp thật trông thế nào</h2>
+                    <figure class="img-slot img-slot--wide" data-src="img/polyp/real_polyps.jpg">
+                        <img src="img/polyp/real_polyps.jpg" alt="Ba polyp thật trong video REAL-Colon 001-001">
+                        <figcaption>Ba polyp trong một ca nội soi thật (REAL-Colon 001-001, CC BY 4.0)</figcaption>
+                    </figure>
+                    <div class="cols" style="margin-top: 8px;">
+                        <figure class="img-slot img-slot--sm" style="flex: 0 0 30%;" data-src="img/polyp/ours_old_0233.jpg">
+                            <img src="img/polyp/ours_old_0233.jpg" alt="Polyp 0233 của em, bản cũ: vòm nhẵn phủ mạch máu">
+                        </figure>
+                        <div class="two-col" style="margin-top: 0;">
+                            <div class="have">
+                                <h4>Polyp thật</h4>
+                                <ul>
+                                    <li>Màu và bề mặt <strong>khác thành ruột</strong>: hạt, rãnh nhỏ</li>
+                                    <li><strong>Mạch máu của thành ruột dừng ở mép</strong> polyp</li>
+                                    <li>Sáng hơn thành ruột ~10% (em đo trên 151 khung)</li>
+                                </ul>
+                            </div>
+                            <div class="havenot">
+                                <h4>Polyp của em (bản cũ)</h4>
+                                <ul>
+                                    <li>Một <strong>vòm nhẵn</strong></li>
+                                    <li><strong>Mạch máu chạy qua</strong> như thành ruột</li>
+                                    <li>Sát đèn thì <strong>cháy trắng</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="notes">Mắt người nhìn ra cái u, nhưng mô hình học từ hàng nghìn polyp thật, và polyp thật không có bề mặt như thành ruột. Chưa biết loại mô học của ba polyp này: thông tin đó nằm trong file lesion_info.csv của REAL-Colon, em sẽ tải về.</aside>
+                </section>
+
+                <section>
+                    <h2>ACRIN ghi loại của từng polyp</h2>
+                    <h3>Hồ sơ giải phẫu bệnh của thử nghiệm: biết polyp nào phải trông thế nào.</h3>
+                    <table class="data-table" style="font-size: 0.46em;">
+                        <tr>
+                            <th style="width: 25%;">Loại</th>
+                            <th style="width: 27%;">Trông thế nào</th>
+                            <th style="width: 18%;">Kích thước thường gặp</th>
+                            <th style="width: 15%;">Hay gặp ở</th>
+                            <th>Nguy cơ ung thư</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Polyp tăng sản</strong> (hyperplastic)</td>
+                            <td>nhạt, phẳng, cùng màu thành ruột</td>
+                            <td>nhỏ, thường ≤ 5 mm</td>
+                            <td>trực tràng, sigma</td>
+                            <td>gần như không</td>
+                        </tr>
+                        <tr>
+                            <td><strong>U tuyến ống</strong> (tubular)</td>
+                            <td>vòm, đỏ hơn, rãnh nhỏ; to thì có cuống</td>
+                            <td>mọi cỡ, đa số &lt; 10 mm</td>
+                            <td>mọi đoạn</td>
+                            <td>có: tiền ung thư, tăng theo kích thước</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td><strong>U tuyến nhung mao–ống</strong> (tubulovillous)</td>
+                            <td>to, <strong>chia thùy, nếp cuộn như não</strong></td>
+                            <td>thường ≥ 10 mm</td>
+                            <td>sigma, trực tràng</td>
+                            <td>cao hơn u tuyến ống</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ung thư</strong> (adenocarcinoma)</td>
+                            <td>lõm, loét, bờ cứng, mất cấu trúc</td>
+                            <td>thường to</td>
+                            <td>mọi đoạn</td>
+                            <td>đã là ung thư</td>
+                        </tr>
+                    </table>
+                    <p class="mini-note">U tuyến ≥ 10 mm, hoặc có thành phần nhung mao, hoặc loạn sản độ cao, gọi là "u tuyến tiến triển": nhóm cần phát hiện nhất.</p>
+                    <aside class="notes">Mã loại nằm ở cột thứ 5 của mỗi tổn thương trong bảng tính ACRIN; chú giải lấy từ trang TCIA. Kích thước thường gặp khớp với số liệu ACRIN: 59 trên 89 polyp tăng sản dưới 6 mm, 10 trên 16 u tuyến nhung mao–ống từ 10 mm trở lên. Chi tiết trong POLYP-HISTOLOGY.md.</aside>
+                </section>
+
+                <section>
+                    <h2>Bề mặt polyp nhìn gần: phân loại Kudo</h2>
+                    <figure class="img-slot" data-src="img/polyp/kudo.svg" style="margin: 6px 0 0;">
+                        <img src="img/polyp/kudo.svg" alt="Sáu kiểu lỗ tuyến trên bề mặt polyp theo Kudo, kèm polyp của em ứng với từng kiểu" style="max-height: 430px;">
+                    </figure>
+                    <div class="callout">
+                        <p>Lỗ tuyến chỉ khoảng <strong>0,1 mm</strong>: bác sĩ thấy rõ khi <strong>phóng đại và phun thuốc nhuộm</strong>.
+                            Ở khoảng cách soi thường (như video của em và REAL-Colon) chỉ thấy nếp và hạt to hơn, nên em vẽ nếp cuộn cách nhau ~0,7 mm.</p>
+                    </div>
+                    <p class="mini-note">Hình em tự vẽ theo mô tả của Kudo và cs. (J Clin Pathol 1994; Gastrointest Endosc 1996).</p>
+                    <aside class="notes">Kiểu I là niêm mạc thường, II là polyp tăng sản, IIIS là u tuyến lõm nhỏ, IIIL là u tuyến ống, IV là u tuyến nhung mao–ống, V là nghi ung thư. Polyp 0233 của em là kiểu IV. Nếu sau này làm cảnh cận ở khoảng cách soi phóng đại thì các kiểu này mới là chuẩn để so trực tiếp.</aside>
+                </section>
+
+                <section>
+                    <h2>Mỗi loại trông thế nào: thật và của em</h2>
+                    <div class="type-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="card c-orange">
+                            <div class="pair">
+                                <figure class="img-slot" data-src="img/polyp/real_tva.jpg"><img src="img/polyp/real_tva.jpg" alt="Ảnh nội soi thật: u tuyến nhung mao–ống, bề mặt cuộn như não"><figcaption>Thật</figcaption></figure>
+                                <figure class="img-slot" data-src="img/polyp/inspect_0233_110.jpg"><img src="img/polyp/inspect_0233_110.jpg" alt="Polyp 0233 em dựng"><figcaption>Của em · 0233</figcaption></figure>
+                            </div>
+                            <h4>U tuyến nhung mao–ống</h4>
+                            <p>Chia thùy, <strong>nếp cuộn như não</strong> (Kudo IV), không có mạch máu thành ruột. Ảnh thật: nếp
+                                <strong>nhỏ và dày hơn</strong> nhiều so với của em.</p>
+                        </div>
+                        <div class="card c-teal">
+                            <div class="pair">
+                                <figure class="img-slot" data-src="img/polyp/real_tubular.jpg"><img src="img/polyp/real_tubular.jpg" alt="Ảnh nội soi thật: u tuyến ống"><figcaption>Thật</figcaption></figure>
+                                <figure class="img-slot" data-src="img/polyp/ours_new_0671.jpg"><img src="img/polyp/ours_new_0671.jpg" alt="Polyp 0671 em dựng"><figcaption>Của em · 0671</figcaption></figure>
+                            </div>
+                            <h4>U tuyến ống</h4>
+                            <p>Vòm, có cuống khi to. Rãnh dài nhỏ (Kudo IIIL), mạch nâu quanh các cấu trúc trắng (NICE 2).</p>
+                        </div>
+                    </div>
+                    <p class="mini-note">Ảnh thật u tuyến nhung mao–ống: (nguồn: điền sau).</p>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 3 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 3</p>
+                    <h2>Ví dụ: polyp "nếp cuộn như não"</h2>
+                </section>
+
+                <section>
+                    <h2>Polyp 0233: trước và sau</h2>
+                    <div class="cols">
+                        <figure class="img-slot img-slot--pic" data-src="img/polyp/ours_old_0233.jpg">
+                            <img src="img/polyp/ours_old_0233.jpg" alt="Trước: vòm nhẵn, mạch máu, cháy trắng">
+                        </figure>
+                        <div class="arrow">→</div>
+                        <figure class="img-slot img-slot--pic" data-src="img/polyp/inspect_0233_110.jpg">
+                            <img src="img/polyp/inspect_0233_110.jpg" alt="Sau: chia thùy, nếp cuộn, không còn mạch máu thành ruột">
+                        </figure>
+                    </div>
+                    <table class="data-table" style="font-size: 0.42em;">
+                        <tr><th style="width: 32%;">Sửa gì</th><th>Vì sao</th></tr>
+                        <tr><td><strong>1. Vẽ đúng loại</strong></td><td>Bỏ mạch máu trên polyp, bề mặt chia thùy và nếp cuộn, theo hồ sơ ACRIN</td></tr>
+                        <tr><td><strong>2. Nâng polyp phẳng</strong></td><td>Trên CT, polyp 13 mm của 0671 chỉ nhô 1,5 mm → nâng lên 4,3 mm (cao ~1/3 bề rộng)</td></tr>
+                        <tr><td><strong>3. Ống soi dừng lại</strong></td><td>Như bác sĩ: chậm lại, quay về polyp, giữ ~2 giây. 0233 lọt ống kính <strong>173 khung</strong> thay vì 11</td></tr>
+                        <tr><td><strong>4. Độ sáng tự động</strong></td><td>Như ống soi thật: polyp sát đèn không còn cháy trắng</td></tr>
+                    </table>
+                    <aside class="notes">Lần thử đầu tiên bề mặt ra sọc song song như vân tay, và mô hình cho 0 điểm. Em đổi sang đường đồng mức của một hàm nhiễu, cuộn theo mọi hướng như nếp não. Màu: em đo trên video thật, polyp sáng hơn thành ruột khoảng 10%, không đỏ hơn, nên làm theo số đo đó.</aside>
+                </section>
+
+                <section>
+                    <h2>Video mới: soi kỹ một polyp</h2>
+                    <h3>Như bác sĩ khi đã thấy polyp: tiến lại gần, đứng trước, đi vòng quanh, lùi ra. 390 khung.</h3>
+                    <div class="pic-grid">
+                        <figure><img src="img/polyp/inspect_0233_060.jpg" alt="Tiến lại"><figcaption>Tiến lại (khung 60)</figcaption></figure>
+                        <figure><img src="img/polyp/inspect_0233_110.jpg" alt="Đứng trước"><figcaption>Đứng trước, ~11 mm (khung 110)</figcaption></figure>
+                        <figure><img src="img/polyp/inspect_0233_190.jpg" alt="Đi vòng"><figcaption>Đi vòng (khung 190)</figcaption></figure>
+                        <figure><img src="img/polyp/inspect_0233_260.jpg" alt="Đi vòng"><figcaption>Đi vòng (khung 260)</figcaption></figure>
+                    </div>
+                    <div class="callout">
+                        <p>Ống soi luôn cách thành ruột ≥ 3 mm và polyp không bị che ở <strong>cả 390 khung</strong>.
+                            Tư thế camera, độ sâu, độ sáng từng khung đều lưu lại.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Kết quả mới</h2>
+                    <table class="data-table">
+                        <tr>
+                            <th style="width: 22%;">Mô hình (ngưỡng)</th>
+                            <th style="width: 20%;">0233 · trước</th>
+                            <th style="width: 20%;">0233 · sau</th>
+                            <th>0671 (13 mm) · sau</th>
+                        </tr>
+                        <tr>
+                            <td><strong>YOLOv11</strong> (0,05)</td>
+                            <td class="no">0 khung · 0,007</td>
+                            <td>0 / 186 · 0,03</td>
+                            <td class="yes">33 / 191 khung · 0,14 · bắt được</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td><strong>RT-DETR</strong> (0,30)</td>
+                            <td class="no">—</td>
+                            <td>1 / 186 · <strong>0,32</strong></td>
+                            <td>0 / 191 · 0,19</td>
+                        </tr>
+                        <tr>
+                            <td><strong>YOLOv8</strong> (0,06)</td>
+                            <td class="no">—</td>
+                            <td>1 / 186 · 0,08</td>
+                            <td>0 / 191 · 0,03</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polyp-PVT</strong></td>
+                            <td colspan="3" class="text-light">(điền sau: đang chạy lại trên CPU)</td>
+                        </tr>
+                        <tr>
+                            <td>Video soi kỹ + độ sáng tự động</td>
+                            <td colspan="3" class="text-light">(điền sau)</td>
+                        </tr>
+                    </table>
+                    <div class="stat-grid" style="margin-top: 14px;">
+                        <div class="stat"><b class="hot">0,007 → 0,32</b><span>điểm cao nhất trên polyp 0233</span></div>
+                        <div class="stat"><b class="good">lần đầu bắt được</b><span>polyp 0671, ở ngưỡng công bố của YOLOv11</span></div>
+                    </div>
+                    <p class="mini-note">Ô ghi "khung / số khung · điểm cao nhất". "Bắt được" = đặt khung lên polyp ở ≥ 3 khung liền nhau. Video thật: 0,88.</p>
+                    <aside class="notes">Mô hình cho điểm cao nhất khi polyp còn xa hoặc mới hé ở mép ảnh, thấp nhất lúc đứng gần nhìn rõ. Lúc đó polyp còn bị cháy trắng; độ sáng tự động là để sửa đúng chỗ này, kết quả sẽ điền sau.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 4 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 4</p>
+                    <h2>Tiếp theo</h2>
+                </section>
+
+                <section>
+                    <h2>Điểm còn thấp, nhưng đang lên</h2>
+                    <div class="two-col">
+                        <div class="havenot">
+                            <h4>Còn khác video thật</h4>
+                            <ul>
+                                <li>Điểm cao nhất 0,32, video thật 0,88</li>
+                                <li>Ảnh thật có <strong>khung đen bát giác</strong>, góc tối, nhiễu, hơi nhoè; ảnh của em sạch quá</li>
+                                <li>Bề mặt polyp thật có hạt và rãnh rất nhỏ; của em mới có nếp to</li>
+                                <li>Render chậm: <strong>12,6 giây / khung</strong>, ~5 giờ một video trên Mac</li>
+                            </ul>
+                        </div>
+                        <div class="have">
+                            <h4>Tiếp theo</h4>
+                            <ul>
+                                <li><strong>Thêm đại tràng có nhiều loại bệnh</strong>, khớp với ACRIN: 60 tổn thương ở 22 bệnh nhân
+                                    có đại tràng 3D</li>
+                                <li>Polyp nhỏ &lt; 6 mm: đặt theo đúng đoạn, kích thước, loại ACRIN ghi</li>
+                                <li>Đo <strong>điểm chân thực KID</strong>: mỗi thay đổi đều có số trước / sau</li>
+                                <li>Thêm hiệu ứng ống soi sau khi render (vài giây / khung, không render lại)</li>
+                                <li>Render bản cuối trên máy A5000</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <aside class="notes">Khoảng cách giữa video dựng và video thật chính là thứ phần Technical Validation của bài Scientific Data cần đo và báo cáo, nên kết quả thấp vẫn dùng được.</aside>
+                </section>
+
+                <section>
+                    <h2>Câu hỏi cho thầy</h2>
+                    <div class="two-col">
+                        <div class="have">
+                            <h4>Câu hỏi</h4>
+                            <ul>
+                                <li>Em dùng <strong>máy A5000 của lab</strong> để render bản cuối được không ạ?</li>
+                                <li>Ngoài mô hình và KID, có nên nhờ <strong>bác sĩ chấm thật / giả</strong> vài đoạn không ạ?</li>
+                                <li>Video soi kỹ polyp: đưa vào bộ dữ liệu như một <strong>phần riêng</strong>, hay chỉ để kiểm tra?</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ask-box">
+                        Câu thứ nhất quyết định tốc độ: trên Mac, 10 đại tràng mất khoảng <strong>2 ngày máy chạy liên tục</strong>.
+                    </div>
+                </section>
+            </section>
+
+            <!-- ─── KẾT ─── -->
+            <section class="title-slide">
+                <h1>Xin cảm ơn thầy</h1>
+                <p class="title-sub">Nguyễn Hải Toàn</p>
+                <p class="title-contact">
+                    <a href="mailto:nguyenhaitoan@vnu.edu.vn">nguyenhaitoan@vnu.edu.vn</a>
+                </p>
+                <p class="mini-note">Dữ liệu: REAL-Colon (Biffi và cs., Sci Data 2024, CC BY 4.0) · ACRIN 6664 (Johnson và cs., NEJM 2008), ảnh
+                    từ TCIA, doi:10.7937/K9/TCIA.2015.NWTESAY1 (CC BY 3.0) · HQColon (Finocchiaro và cs., Sci Data 2026, CC BY 4.0) ·
+                    Mô hình: TRUE-Colon (MICCAI 2026, AGPL-3.0), Polyp-PVT (Dong và cs., 2023)</p>
+            </section>
+
+            <div class="footer">
+                Nguyễn Hải Toàn · Báo cáo tiến độ · Polyp có giống thật không?
+            </div>
+        </div>
+    </div>
+
+    <script src="revealjs/dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/math/math.js"></script>
+    <script>
+        document.querySelectorAll(".img-slot img").forEach(function (img) {
+            var mark = function () { img.closest(".img-slot").classList.add("is-empty"); };
+            if (img.complete && img.naturalWidth === 0) mark();
+            img.addEventListener("error", mark);
+        });
+
+        Reveal.initialize({
+            controlsLayout: "edges",
+            slideNumber: true,
+            hashOneBasedIndex: true,
+            hash: true,
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX],
+        });
+    </script>
+</body>
+
+</html>
