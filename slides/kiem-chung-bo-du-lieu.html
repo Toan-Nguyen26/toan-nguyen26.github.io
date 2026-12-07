@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <title>Báo cáo tiến độ — Đo độ thật và kế hoạch kiểm chứng bộ dữ liệu</title>
+    <link rel="stylesheet" href="revealjs/dist/reset.css" />
+    <link rel="stylesheet" href="revealjs/dist/reveal.css" />
+    <link rel="stylesheet" href="revealjs/dist/theme/white.css" />
+    <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="slide-style.css" />
+    <link rel="stylesheet" href="intro-style.css" />
+    <style>
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.44em; margin-top: 10px; }
+        .data-table th, .data-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, .1); vertical-align: top; }
+        .data-table th { font-weight: 600; color: var(--sl-muted, #667); font-size: .92em; letter-spacing: .02em; text-transform: uppercase; }
+        .data-table td.yes { color: #2e8b57; font-weight: 700; }
+        .data-table td.no { color: #c0392b; font-weight: 700; }
+        .data-table tr.highlight td { background: rgba(217, 131, 36, .08); }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .mini-note { font-size: 0.4em; color: var(--sl-muted, #778); text-align: center; margin-top: 6px; }
+        .big-claim { font-size: 0.62em; line-height: 1.45; font-weight: 600; text-align: center; max-width: 90%; margin: 16px auto 14px; }
+        .big-claim em { font-style: normal; color: var(--sl-orange, #d98324); }
+        .diff { display: inline-block; font-size: .82em; font-weight: 700; border-radius: 5px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+        .diff.done { background: rgba(46, 139, 87, .14); color: #2e8b57; }
+        .diff.med { background: rgba(217, 131, 36, .16); color: #b96d18; }
+        .diff.hard { background: rgba(192, 57, 43, .13); color: #c0392b; }
+        .ask-box { margin-top: 16px; padding: 14px 18px; border-radius: 12px; border-left: 5px solid var(--sl-orange, #d98324); background: rgba(217, 131, 36, .09); font-size: 0.5em; line-height: 1.5; }
+        .two-col { display: flex; gap: 18px; margin-top: 14px; font-size: 0.46em; text-align: left; }
+        .two-col > div { flex: 1; background: rgba(0, 0, 0, .035); border-radius: 10px; padding: 12px 15px; }
+        .two-col h4 { margin: 0 0 8px; font-size: 1.05em; }
+        .two-col ul { margin: 0; padding-left: 18px; }
+        .two-col li { margin-bottom: 5px; }
+        .have { border-left: 4px solid #2e8b57; }
+        .havenot { border-left: 4px solid #c0392b; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; font-size: 0.5em; }
+        .stat b { display: block; font-size: 2.1em; line-height: 1.1; color: var(--sl-ink); }
+        .stat b.hot { color: var(--sl-orange); }
+        .stat b.good { color: #2e8b57; }
+        .stat b.bad { color: #c0392b; }
+        .stat span { color: var(--sl-muted); }
+        .steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 12px; text-align: left; }
+        .steps .card { font-size: 0.42em; height: 100%; }
+        .steps .arrow { font-size: 1.4em; color: var(--sl-orange, #d98324); }
+        .wide-img { width: 100%; border-radius: 8px; display: block; }
+        .src-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; font-size: 0.36em; color: var(--sl-muted, #778); text-align: center; margin-top: 4px; }
+        .quote-list { font-size: 0.46em; text-align: left; margin: 0; padding-left: 20px; }
+        .quote-list li { margin-bottom: 7px; }
+        .ref { font-size: .62em; vertical-align: super; color: var(--sl-muted, #778); font-weight: 400; margin-left: 2px; }
+        .refs { font-size: 0.32em !important; line-height: 1.33; text-align: left; }
+        .refs ol { margin: 0; padding-left: 26px; columns: 2; column-gap: 28px; }
+        .refs li { margin-bottom: 4px; break-inside: avoid; }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ═══════════ TRANG BÌA ═══════════ -->
+            <section class="title-slide">
+                <h1>Báo cáo tiến độ</h1>
+                <p class="title-sub">Đo độ thật của video · và kế hoạch kiểm chứng bộ dữ liệu</p>
+                <p class="title-host">
+                    <strong>Nguyễn Hải Toàn</strong><br>
+                    <span class="text-light">Kính gửi: TS. Mai Thanh Thái &amp; PGS.TS. Hoàng Văn Xiêm</span>
+                </p>
+                <aside class="notes">Tuần trước thầy góp ý: dùng mô hình phát hiện polyp để chứng minh video giống thật là chưa đủ, nên thử các thước đo như Inception, và có thể thử AI chấm theo tiêu chí như bác sĩ. Bài này là kết quả hai việc đó, và từ đó em chốt lại bài báo cần chứng minh gì.</aside>
+            </section>
+
+            <!-- ─── ĐÃ LÀM ─── -->
+            <section>
+                <h2>Thời gian vừa qua đã làm được gì</h2>
+                <div class="card-grid card-grid--3" style="margin-top: 18px;">
+                    <div class="card c-purple">
+                        <h4>1. Đo độ thật bằng KID / FID</h4>
+                        <p>So video của em với video thật, và với hai bộ tổng hợp khác: RealSynCol, SimCol3D.</p>
+                    </div>
+                    <div class="card c-teal">
+                        <h4>2. Thử cho AI chấm</h4>
+                        <p>Gemini chấm từng clip theo phiếu giống phiếu cho bác sĩ.</p>
+                    </div>
+                    <div class="card c-orange">
+                        <h4>3. Chốt kế hoạch kiểm chứng</h4>
+                        <p>Bộ dữ liệu để làm gì, và mỗi điều đó được chứng minh bằng phép thử nào.</p>
+                    </div>
+                </div>
+                <div class="callout">
+                    <p><strong>Tóm lại:</strong> video của em gần thật nhất trong các bộ tổng hợp, nhưng còn xa video
+                        thật. AI chấm chỉ dùng được để tìm lỗi. Độ thật là phương tiện, không phải mục tiêu của bài.</p>
+                </div>
+            </section>
+
+            <!-- ═══════════ PHẦN 1 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 1</p>
+                    <h2>KID và FID</h2>
+                </section>
+
+                <section>
+                    <h2>KID và FID đo gì</h2>
+                    <div class="steps">
+                        <div class="card c-purple">
+                            <h4>1. "Con mắt" có sẵn</h4>
+                            <p>Mạng đã huấn luyện sẵn (Inception <span class="ref">[1]</span>, DINOv2 <span class="ref">[3]</span>) biến mỗi khung hình thành một dãy số.</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="card c-teal">
+                            <h4>2. Mỗi nguồn là một đám mây</h4>
+                            <p>2.048 khung → 2.048 điểm.</p>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="card c-orange">
+                            <h4>3. So với đám mây video thật</h4>
+                            <p>Càng chồng lên nhau, điểm càng thấp, càng giống thật.</p>
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div>
+                            <h4>KID <span class="ref">[2]</span> · số chính</h4>
+                            <ul>
+                                <li>So <strong>từng cặp khung</strong>: thật–thật, giả–giả, thật–giả</li>
+                                <li>Dùng được khi ít khung, có sai số (±)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>FID <span class="ref">[1]</span></h4>
+                            <ul>
+                                <li>So <strong>tâm và độ trải</strong> của hai đám mây</li>
+                                <li>Cần ≥ 2.048 khung mỗi nguồn</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="mini-note">Cả hai chấm cả nhóm, không chấm từng khung riêng. Không huấn luyện gì thêm.</p>
+                    <aside class="notes">KID = trung bình độ giống thật–thật + giả–giả − 2 × thật–giả. Giống thật thì gần 0. Em bốc ngẫu nhiên 500 khung, lặp 100 lần, nên có sai số. FID tóm mỗi đám mây bằng tâm và độ trải; ít khung thì bị đẩy lên cao, nên mọi nguồn phải cùng số khung. DINOv2 là "con mắt" mới hơn, nhìn kỹ hơn Inception.</aside>
+                </section>
+
+                <section>
+                    <h2>Chọn khung thế nào</h2>
+                    <img class="wide-img" src="img/eval/five_sources.jpg" alt="Năm nguồn sau khi cắt cùng một kiểu: video thật, của em bản cũ, của em polyp mới, RealSynCol, SimCol3D">
+                    <div class="src-row"><span>Video thật (REAL-Colon) <span class="ref">[5]</span></span><span>Của em</span><span>Của em · polyp mới</span><span>RealSynCol <span class="ref">[6]</span></span><span>SimCol3D <span class="ref">[7]</span></span></div>
+                    <table class="data-table" style="font-size: 0.4em;">
+                        <tr><td style="width: 22%;"><strong>Số khung</strong></td><td>2.048 mỗi nguồn, chọn ngẫu nhiên, chia đều cho từng video / đại tràng</td></tr>
+                        <tr class="highlight"><td><strong>Mức sàn</strong></td><td>Video thật chia đôi theo bệnh nhân: nửa A (Mỹ, Áo) so với nửa B (Mỹ, Ý, Nhật). Hai nhóm video thật cũng chỉ giống nhau đến mức đó.</td></tr>
+                        <tr><td><strong>Xử lý giống nhau</strong></td><td>Cắt hình vuông ở giữa (bỏ viền đen, chữ), 512 px, bỏ khung quá tối hoặc quá chói</td></tr>
+                    </table>
+                    <p class="mini-note">Bỏ C3VD: chỉ có khoảng 1.000 khung, không đủ 2.048.</p>
+                    <aside class="notes">Nửa A: video 001-001 (Mỹ) và 003-001 (Áo). Nửa B: 001-005 (Mỹ), 002-001 (Ý), 004-001 (Nhật). Mọi nguồn đều so với nửa B. RealSynCol dùng 3 đại tràng (1, 3, 10), SimCol3D 15 đường đi. Video của em ở đây là bản cũ: chưa có độ sáng tự động.</aside>
+                </section>
+
+                <section>
+                    <h2>Kết quả: gần thật nhất</h2>
+                    <table class="data-table" style="font-size: 0.46em;">
+                        <tr>
+                            <th style="width: 24%;">Nguồn</th>
+                            <th class="num">KID Inception (×1000)</th>
+                            <th class="num">FID Inception</th>
+                            <th class="num">KID DINOv2 (×1000)</th>
+                            <th class="num">FD DINOv2</th>
+                        </tr>
+                        <tr><td>Thật A ↔ thật B <span class="text-light">(mức sàn)</span></td><td class="num">19,8 ± 3,4</td><td class="num">50,3</td><td class="num">1.577 ± 255</td><td class="num">263</td></tr>
+                        <tr class="highlight"><td><strong>Của em</strong></td><td class="num"><strong>133,7 ± 3,8</strong></td><td class="num"><strong>205,8</strong></td><td class="num"><strong>16.160 ± 358</strong></td><td class="num"><strong>1.519</strong></td></tr>
+                        <tr><td>RealSynCol</td><td class="num">177,8 ± 3,7</td><td class="num">232,2</td><td class="num">21.173 ± 301</td><td class="num">1.716</td></tr>
+                        <tr><td>SimCol3D</td><td class="num">209,1 ± 4,8</td><td class="num">270,9</td><td class="num">27.927 ± 431</td><td class="num">2.019</td></tr>
+                    </table>
+                    <div class="stat-grid" style="margin-top: 14px; font-size: 0.42em;">
+                        <div class="stat"><b class="good">tốt nhất · 4/4</b><span>thấp hơn RealSynCol ~25% (KID Inception); chênh lệch lớn hơn nhiều so với sai số</span></div>
+                        <div class="stat"><b class="hot">4–10× mức sàn</b><span>vẫn còn xa video thật: đây là con số cần kéo xuống</span></div>
+                    </div>
+                    <aside class="notes">Càng thấp càng giống thật. Thứ hạng giống nhau ở cả bốn cột. So với lần chạy 1.000 khung: KID gần như không đổi (đúng lý thuyết), FID giảm ở mọi nguồn (ít khung thì FID bị đẩy lên). Giá trị KID DINOv2 lớn vì thang số của "con mắt" này lớn, chỉ đọc thứ hạng. Hệ số "gấp mấy lần mức sàn" của em tăng từ 5,5 lên 6,8 vì mức sàn được đo chính xác hơn và thấp xuống, không phải video kém đi.</aside>
+                </section>
+
+                <section>
+                    <h2>Ưu và nhược: chỉ là bằng chứng phụ</h2>
+                    <div class="two-col" style="margin-top: 6px;">
+                        <div class="have">
+                            <h4>Ưu</h4>
+                            <ul>
+                                <li>Khách quan, ai chạy lại cũng ra cùng số</li>
+                                <li>Rẻ: không huấn luyện, khoảng 20 phút trên Mac</li>
+                                <li>Đo được trước/sau mỗi lần sửa video</li>
+                                <li>Reviewer quen thuộc</li>
+                            </ul>
+                        </div>
+                        <div class="havenot">
+                            <h4>Nhược</h4>
+                            <ul>
+                                <li>Đo thống kê ảnh, không hẳn là "trông thật" với mắt người <span class="ref">[4]</span></li>
+                                <li>Không biết khung nào giả, giả ở đâu</li>
+                                <li>Phụ thuộc nội dung: video thật rất lộn xộn (bên dưới)</li>
+                                <li>Khung của em chỉ từ 2 đại tràng</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <img class="wide-img" src="img/eval/real_mix.jpg" alt="16 khung video thật chọn ngẫu nhiên: có dịch, phân, mờ, áp sát thành ruột" style="margin-top: 10px; max-height: 105px; object-fit: cover;">
+                    <p class="mini-note">16 khung video thật chọn ngẫu nhiên: dịch, phân, nhòe, áp sát thành ruột. Video của em toàn cảnh sạch.</p>
+                    <aside class="notes">Kết luận: KID/FID chỉ chiếm một bảng trong bài, đọc như thứ hạng so với các bộ tổng hợp khác. Dùng thêm nội bộ để đo trước và sau mỗi lần sửa video.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 2 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 2</p>
+                    <h2>Thử cho AI chấm</h2>
+                </section>
+
+                <section>
+                    <h2>AI chấm theo phiếu của bác sĩ</h2>
+                    <div class="two-col" style="margin-top: 8px;">
+                        <div>
+                            <h4>Cách làm</h4>
+                            <ul>
+                                <li><strong>156 clip</strong> 3 giây từ 5 nguồn, chỉ có mã số, thứ tự ngẫu nhiên</li>
+                                <li>Gemini chấm <strong>1–5</strong> trên 7 mục: chất lượng ảnh, màu, vân niêm mạc, giải phẫu, dịch, chuyển động, tổng thể</li>
+                                <li>Mục chấm lấy theo các nghiên cứu cho chuyên gia chấm ảnh nội soi tổng hợp <span class="ref">[8, 9]</span></li>
+                                <li>Thêm <strong>so cặp</strong>: "clip nào giống thật hơn?"</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Kết quả</h4>
+                            <ul>
+                                <li>Tách thật khỏi tổng hợp được: AUC 0,90</li>
+                                <li>Nhưng <strong>mọi clip tổng hợp đều 2/5</strong>: không xếp hạng được các bộ với nhau</li>
+                                <li>So cặp (mới chạy 91/336 lần, hết tín dụng): em hơn RealSynCol <strong>88%</strong> số cặp, video thật hơn em 92%</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <aside class="notes">Mỗi clip chấm hai lần, thứ tự khác nhau; 94% lần chấm lại cho cùng điểm, nhưng con số này cao chủ yếu vì AI cứ trả lời 2. So cặp: mỗi cặp hỏi hai lần, đổi thứ tự, để AI không thiên vị clip đứng trước; thực tế nó chọn clip 1 trong 66% câu trả lời. Phần so cặp chạy dở vì tài khoản Gemini hết tín dụng trả trước; cần nạp thêm vài USD để chạy hết.</aside>
+                </section>
+
+                <section>
+                    <h2>AI có ích ở chỗ: chỉ ra lỗi</h2>
+                    <div class="cols">
+                        <figure class="img-slot" style="flex: 0 0 30%;">
+                            <img src="img/eval/polyp_facets.jpg" alt="Polyp của em nhìn gần: lộ mặt lưới đa giác" style="max-height: 280px; border-radius: 8px;">
+                            <figcaption>Polyp mới, nhìn gần</figcaption>
+                        </figure>
+                        <div>
+                            <ul class="quote-list">
+                                <li><strong>Của em:</strong> mạch máu trông như vẽ lên bề mặt</li>
+                                <li><strong>Polyp mới:</strong> lộ <strong>mặt lưới đa giác</strong>; thua bản cũ ở cả 11/11 cặp</li>
+                                <li><strong>RealSynCol:</strong> mạch máu như sợi tóc</li>
+                                <li><strong>SimCol3D:</strong> niêm mạc khô, mờ, không ướt</li>
+                            </ul>
+                            <div class="callout">
+                                <p><strong>AI = công cụ tìm lỗi nhanh, không thay bác sĩ.</strong> Một nghiên cứu 2026 cho 6 AI chấm
+                                    ảnh X-quang tổng hợp: cả 6 đều kém bác sĩ, và quá tự tin <span class="ref">[10]</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="notes">Đây là tóm tắt nhận xét của Gemini, em dịch ý. Lỗi mặt lưới là lỗi thật: lưới polyp quá thô, nhìn gần thấy các mặt phẳng. Sửa bằng cách làm lưới mịn hơn. Gemini cũng nhận ra polyp ở 18/18 câu trả lời với clip polyp mới, so với 1/68 ở bản cũ.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 3 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 3</p>
+                    <h2>Bài báo cần chứng minh gì</h2>
+                </section>
+
+                <section>
+                    <h2>Bộ dữ liệu này để làm gì</h2>
+                    <p class="big-claim">Video nội soi trên <em>giải phẫu bệnh nhân thật</em>, trong đó mỗi polyp và
+                        <em>vết cắt sau khi cắt polyp</em> có sự thật nền 3D chính xác.</p>
+                    <table class="data-table" style="font-size: 0.4em;">
+                        <tr><th style="width: 22%;">Bộ dữ liệu</th><th>Giải phẫu từ CT</th><th>Polyp</th><th>Vết cắt</th><th>Kích thước polyp chính xác</th></tr>
+                        <tr><td>SimCol3D <span class="ref">[7]</span></td><td class="yes">3 đại tràng</td><td class="no">không</td><td class="no">không</td><td class="no">không</td></tr>
+                        <tr><td>RealSynCol <span class="ref">[6]</span></td><td class="yes">10 đại tràng</td><td class="no">không</td><td class="no">không</td><td class="no">không</td></tr>
+                        <tr><td>PolypSense3D <span class="ref">[17]</span></td><td>mô hình in 3D từ CT</td><td class="yes">dựng sẵn + lâm sàng</td><td class="no">không</td><td class="yes">có</td></tr>
+                        <tr class="highlight"><td><strong>Của em</strong></td><td class="yes">ACRIN (103 ca có polyp)</td><td class="yes">theo hồ sơ ACRIN</td><td class="yes">trước / sau khi cắt</td><td class="yes">có (lưới CT)</td></tr>
+                    </table>
+                    <div class="callout">
+                        <p><strong>Độ thật là phương tiện:</strong> chỉ cần đủ thật để mô hình học trên dữ liệu của em dùng được trên video thật.</p>
+                    </div>
+                    <aside class="notes">Video thật không bao giờ có hình dạng 3D thật của một vết cắt bên trong bệnh nhân. Không khẳng định "đầu tiên": PolypSense3D đã đo kích thước polyp. Khẳng định được: chưa có bộ dữ liệu mở nào có polyp theo hồ sơ bệnh nhân thật, trên giải phẫu CT của chính bệnh nhân đó, kèm vết cắt.</aside>
+                </section>
+
+                <section>
+                    <h2>Công dụng → phép thử</h2>
+                    <table class="data-table">
+                        <tr><th style="width: 22%;">Công dụng</th><th style="width: 44%;">Vì sao dữ liệu thật không làm được</th><th>Phép thử</th></tr>
+                        <tr><td><strong>Đo polyp trong 3D</strong></td><td>Kích thước quyết định cắt và lịch theo dõi; bác sĩ hay ước lượng sai</td><td>T3 kích thước polyp</td></tr>
+                        <tr><td><strong>Tìm lại vị trí cũ</strong></td><td>Không có cùng một đại tràng trước và sau khi cắt</td><td>T4 tìm lại vị trí</td></tr>
+                        <tr><td><strong>Robot vừa đi vừa tìm</strong></td><td>Video thật là bản ghi cố định, không đi lại được</td><td>T2 định vị camera</td></tr>
+                        <tr><td><strong>Ca hiếm</strong></td><td>Polyp to, vết cắt hiếm; vướng quyền riêng tư</td><td>T5 phát hiện polyp</td></tr>
+                        <tr class="highlight"><td><strong>In sinh học tại chỗ</strong></td><td>Không biết hình dạng 3D thật của vết cắt</td><td>Nêu ở phần "khả năng tái sử dụng"</td></tr>
+                    </table>
+                    <p class="mini-note">Nền tảng cho mọi phép thử: T1 độ sâu, và kiểm tra sự thật nền.</p>
+                    <aside class="notes">Polyp 5 mm để lại vết cắt 6–7 mm, chỉ khoảng 6 đường in với đầu in khoảng 1 mm (theo bài tổng quan của thầy Thái). Em bỏ nhiệm vụ "dựng lại vết cắt" riêng; đo kích thước vết cắt gộp vào T3.</aside>
+                </section>
+
+                <section>
+                    <h2>Kiểm chứng kỹ thuật</h2>
+                    <table class="data-table">
+                        <tr><th style="width: 22%;">Phép thử</th><th style="width: 30%;">Vì sao cần</th><th style="width: 32%;">Ai đã làm</th><th>Trạng thái</th></tr>
+                        <tr class="highlight"><td><strong>Sự thật nền đúng</strong>: chiếu điểm từ khung này sang khung khác</td><td>Sai độ sâu / tư thế làm hỏng mọi kết quả, mà ảnh vẫn trông bình thường</td><td>TartanAir <span class="ref">[11]</span>; Sintel, FlyingThings3D phải sửa ma trận camera sau khi phát hành</td><td><span class="diff hard">ƯU TIÊN 1</span></td></tr>
+                        <tr><td><strong>KID / FID</strong></td><td>So với các bộ tổng hợp khác</td><td>Thước đo chuẩn <span class="ref">[1, 2]</span></td><td><span class="diff done">XONG</span></td></tr>
+                        <tr><td><strong>Bác sĩ chấm tổn thương</strong></td><td>Khẳng định lâm sàng: polyp, vết cắt trông đúng</td><td>HQColon <span class="ref">[12]</span>: 1 BS, 50 ca, thang 1–5; FaBiAN v2 <span class="ref">[13]</span>: 2 BS, so cặp + 1–5</td><td><span class="diff med">CÓ PHIẾU</span></td></tr>
+                    </table>
+                    <aside class="notes">Kiểm tra sự thật nền chỉ dùng dữ liệu của em: điểm ở khung A, dùng độ sâu và tư thế khung A để ra điểm 3D, chiếu sang khung B bằng tư thế khung B, so với độ sâu khung B. Lệch là có lỗi: lật trục, sai loại độ sâu, lệch một khung, những lỗi em đã gặp khi dựng camera. Chưa bộ đại tràng tổng hợp nào báo cáo phép thử này. HQColon dùng cùng dữ liệu CT ACRIN với em. Vết cắt: AI chấm để tìm lỗi, bác sĩ chỉ cần một buổi ngắn (20–30 clip, 10–15 phút).</aside>
+                </section>
+
+                <section>
+                    <h2>Kiểm tra sự thật nền, nói đơn giản</h2>
+                    <h3>Chỉ dùng file đã xuất của em: độ sâu, tư thế camera, thông số ống kính. Không render lại.</h3>
+                    <div class="cols" style="align-items: center;">
+                        <svg viewBox="0 0 520 270" style="flex: 0 0 52%; max-height: 300px;" role="img" aria-label="Điểm ở khung A, nhờ độ sâu A và tư thế A thành điểm 3D trên thành ruột, rồi chiếu sang khung B bằng tư thế B; độ sâu B phải khớp">
+                            <path d="M20,70 Q260,10 500,70" fill="none" stroke="#d98a8a" stroke-width="10" stroke-linecap="round"/>
+                            <text x="30" y="40" font-size="15" fill="#a05555">thành ruột</text>
+                            <line x1="120" y1="215" x2="308" y2="41" stroke="#d98324" stroke-width="3"/>
+                            <line x1="400" y1="215" x2="308" y2="41" stroke="#6a4fb3" stroke-width="3" stroke-dasharray="8 6"/>
+                            <circle cx="308" cy="41" r="9" fill="#fff" stroke="#222" stroke-width="3"/>
+                            <text x="322" y="30" font-size="15" fill="#222" font-weight="600">điểm 3D</text>
+                            <rect x="96" y="215" width="48" height="30" rx="5" fill="#d98324"/>
+                            <rect x="376" y="215" width="48" height="30" rx="5" fill="#6a4fb3"/>
+                            <text x="120" y="266" font-size="15" text-anchor="middle" fill="#b96d18" font-weight="600">khung A</text>
+                            <text x="400" y="266" font-size="15" text-anchor="middle" fill="#6a4fb3" font-weight="600">khung B</text>
+                            <text x="150" y="128" font-size="14" fill="#b96d18" transform="rotate(-43 150 128)">độ sâu A</text>
+                            <text x="376" y="138" font-size="14" fill="#6a4fb3">phải khớp</text><text x="376" y="156" font-size="14" fill="#6a4fb3">độ sâu B</text>
+                        </svg>
+                        <ol style="font-size: 0.48em; text-align: left; line-height: 1.5; margin: 0;">
+                            <li>Lấy một điểm ảnh ở <strong>khung A</strong></li>
+                            <li>Độ sâu A + tư thế A → <strong>vị trí 3D</strong> của điểm đó trong ruột</li>
+                            <li>Tư thế B → điểm đó <strong>phải hiện</strong> ở pixel nào trên khung B, cách camera bao xa</li>
+                            <li>So với <strong>độ sâu B</strong> đã xuất: khớp = đúng, lệch = có lỗi</li>
+                        </ol>
+                    </div>
+                    <div class="callout">
+                        <p><strong>Bắt được những lỗi em đã gặp khi dựng camera:</strong> lật trục giữa Blender và OpenCV (lệch 3–4 mm),
+                            sai loại độ sâu (4,7 mm), tư thế lệch một khung. Ảnh vẫn trông bình thường, mắt không thấy.</p>
+                    </div>
+                    <p class="mini-note">Không bắt được lỗi tỉ lệ (mọi thứ to gấp đôi vẫn khớp nhau) → thêm: mặt phẳng ở đúng 50 mm, đối chiếu khoảng cách voxel CT, tâm polyp nằm trong mặt nạ.</p>
+                    <aside class="notes">Chạy trên khoảng 100 cặp khung mỗi đại tràng, cả cặp gần nhau và xa nhau. Báo cáo sai số trung vị (pixel) và tỉ lệ điểm sai dưới 1 pixel. Bỏ qua điểm bị nếp gấp che hoặc ra ngoài khung B. So độ sâu (hình học), không so màu, vì đèn đi theo camera nên cùng một chỗ có độ sáng khác nhau giữa hai khung. Blender: camera nhìn về −Z, trục Y lên; OpenCV: nhìn về +Z, trục Y xuống. Blender xuất khoảng cách dọc tia, người dùng thường cần độ sâu theo trục Z. Script phát hành kèm dữ liệu để ai cũng tự kiểm tra lại được. Tiền lệ: TartanAir, StereoGenBench; RealSynCol, SimCol3D, VR-Caps không làm.</aside>
+                </section>
+
+                <section>
+                    <h2>Các nhiệm vụ chuẩn</h2>
+                    <table class="data-table" style="font-size: 0.42em;">
+                        <tr><th style="width: 18%;">Nhiệm vụ</th><th style="width: 40%;">Cách làm</th><th>Ai đã làm kiểu này</th></tr>
+                        <tr><td><strong>T1 Độ sâu</strong></td><td>Tinh chỉnh Depth Anything V2 <span class="ref">[15]</span> trên dữ liệu của em → thử trên C3VD (ống soi thật, độ sâu đo được) <span class="ref">[14]</span></td><td>RealSynCol: sai số 0,164 → 0,017 sau tinh chỉnh <span class="ref">[6]</span></td></tr>
+                        <tr><td><strong>T2 Định vị camera</strong></td><td>ORB-SLAM3, DROID-SLAM (anh Mạnh)</td><td>SimCol3D <span class="ref">[7]</span>, EndoSLAM <span class="ref">[16]</span></td></tr>
+                        <tr class="highlight"><td><strong>T3 Kích thước polyp</strong></td><td>Mặt nạ + độ sâu + camera → mm. Học trên của em → thử trên polyp lâm sàng của PolypSense3D (đo bằng kẹp sinh thiết)</td><td>PolypSense3D <span class="ref">[17]</span>: máy 0,95 mm, bác sĩ ước lượng 1,84 mm</td></tr>
+                        <tr><td><strong>T4 Tìm lại vị trí</strong></td><td>Học trên của em → thử trên lần soi lại thật. Riêng <strong>polyp → vết sẹo</strong>: chỉ bộ của em có</td><td>ColonMapper <span class="ref">[18]</span>: định vị lại ở lần soi 2 tuần sau; AnyLoc <span class="ref">[19]</span></td></tr>
+                        <tr><td><strong>T5 Phát hiện polyp</strong></td><td>Học trên thật + của em → thử trên REAL-Colon <span class="ref">[5]</span></td><td>FaBiAN v2: học trên tổng hợp, thử trên thật <span class="ref">[13]</span></td></tr>
+                    </table>
+                    <aside class="notes">Mỗi nhiệm vụ 1–2 mô hình cơ sở là đủ cho Scientific Data. Sai số độ sâu của RealSynCol là Abs Rel. T3: thước đo là sai số tuyệt đối trung bình (mm). T4: cả hai lần soi nằm trong cùng tọa độ CT nên biết chính xác khung nào nhìn thấy chỗ cũ; tạo được vô số cặp "cùng chỗ / khác chỗ" để học mà không cần ai gán nhãn. T5 cần render nhiều đại tràng có polyp hơn.</aside>
+                </section>
+
+                <section>
+                    <h2>Hai vai trò của dữ liệu</h2>
+                    <div class="two-col">
+                        <div class="have">
+                            <h4>A · Dữ liệu để học</h4>
+                            <ul>
+                                <li>Học trên của em → thử trên video thật (T1, T3, T4, T5)</li>
+                                <li>Không cần thắng video thật: chỉ cần <strong>giúp ích</strong> khi thêm vào</li>
+                            </ul>
+                        </div>
+                        <div class="have" style="border-left-color: var(--sl-orange);">
+                            <h4>B · Bàn thử</h4>
+                            <ul>
+                                <li>Thử các mô hình ở chỗ dữ liệu thật không có nhãn</li>
+                                <li>Vết sẹo sau khi cắt, kích thước chính xác, đổi khoảng cách / góc nhìn từng chút</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="callout">
+                        <p>Mô hình phát hiện polyp chạy trên video của em vẫn giữ: đó là <strong>thước đo tiến độ</strong>
+                            cho polyp (0671: 0 → 33/191 khung bắt được), và là bước đầu của vai trò B.</p>
+                    </div>
+                    <aside class="notes">Ví dụ vai trò B: khi mô hình bắt polyp của em ổn định, có thể hỏi "từ khoảng cách nào mô hình bắt đầu bỏ sót polyp 6 mm", "u tuyến nhung mao–ống có bị bỏ sót nhiều hơn u tuyến ống không": dữ liệu thật không thay đổi được từng yếu tố riêng như vậy.</aside>
+                </section>
+
+                <section>
+                    <h2>Thứ tự làm tiếp</h2>
+                    <table class="data-table" style="font-size: 0.48em;">
+                        <tr><th style="width: 6%;">#</th><th style="width: 60%;">Việc</th><th>Vì sao</th></tr>
+                        <tr class="highlight"><td>1</td><td>Kiểm tra sự thật nền</td><td>Rẻ; mọi thứ khác dựa vào nó</td></tr>
+                        <tr><td>2</td><td>Xuất mặt nạ polyp cho từng khung</td><td>Cần cho T3, T5</td></tr>
+                        <tr class="highlight"><td>3</td><td>Render thêm đại tràng có polyp, và lượt sau khi cắt</td><td><strong>Nút thắt</strong>: mới có ~5 polyp</td></tr>
+                        <tr><td>4</td><td>T3 với PolypSense3D, rồi T1 với C3VD</td><td>Chạy được ngay với 0233, 0671</td></tr>
+                        <tr><td>5</td><td>Sửa lưới polyp, mạch máu</td><td>Chỉ sửa khi nó cản một nhiệm vụ</td></tr>
+                        <tr><td>6</td><td>Bác sĩ chấm tổn thương</td><td>Làm cuối; nộp hội đồng đạo đức sớm</td></tr>
+                    </table>
+                </section>
+            </section>
+
+            <!-- ─── CÂU HỎI ─── -->
+            <section>
+                <h2>Câu hỏi cho thầy</h2>
+                <div class="two-col">
+                    <div class="havenot" style="border-left-color: var(--sl-orange);">
+                        <h4>Cần thầy giúp</h4>
+                        <ul>
+                            <li><strong>Bác sĩ nội soi:</strong> 1–2 bác sĩ, một buổi 20–30 phút. Liên hệ qua Vinmec được không ạ?</li>
+                            <li><strong>Hội đồng đạo đức VinUni:</strong> Thông tư 43/2024 cho thủ tục rút gọn với nghiên cứu ít rủi ro. Nộp ở đâu ạ?</li>
+                            <li><strong>GPU của lab</strong> (2× A5000): để render nhiều đại tràng và huấn luyện</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Xin ý kiến</h4>
+                        <ul>
+                            <li>Bỏ phần "thật hay giả" với bác sĩ, chỉ giữ chấm tổn thương?</li>
+                            <li>Bốn nhiệm vụ T1, T3, T4, T5 đã đủ cho Scientific Data chưa ạ?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ask-box">
+                    Câu hỏi về bác sĩ và hội đồng đạo đức mất thời gian nhất, nên em xin hỏi sớm.
+                </div>
+                <aside class="notes">Lý do bỏ "thật hay giả": bộ tổng hợp nào cũng bị nhận ra, kể cả RealSynCol và SimCol3D, và các nghiên cứu cho thấy bác sĩ lâu năm hay mới vào nghề đều đoán như nhau. Chấm độ hợp lý của tổn thương mới là thứ chỉ bác sĩ làm được. Tiền Gemini rất nhỏ (vài USD cho phần so cặp còn lại).</aside>
+            </section>
+
+            <!-- ─── TÀI LIỆU THAM KHẢO ─── -->
+            <section>
+                <h2>Tài liệu tham khảo</h2>
+                <div class="refs">
+                    <ol>
+                        <li>Heusel M. và cs. GANs trained by a two time-scale update rule converge to a local Nash equilibrium (FID). NeurIPS 2017.</li>
+                        <li>Bińkowski M. và cs. Demystifying MMD GANs (KID). ICLR 2018.</li>
+                        <li>Oquab M. và cs. DINOv2: Learning robust visual features without supervision. TMLR 2024.</li>
+                        <li>Richter S.R., Abu AlHaija H., Koltun V. Enhancing photorealism enhancement. IEEE TPAMI 2023.</li>
+                        <li>Biffi C. và cs. REAL-Colon: a dataset for developing real-world AI applications in colonoscopy. Scientific Data 2024.</li>
+                        <li>Lena và cs. A high-fidelity synthetic colon dataset for 3D reconstruction applications (RealSynCol). Scientific Data 2026.</li>
+                        <li>Rau A. và cs. SimCol3D: 3D reconstruction during colonoscopy challenge. Medical Image Analysis 2024.</li>
+                        <li>Gatoula P. và cs. CEMIS: quy trình chuyên gia đánh giá ảnh nội soi viên nang tổng hợp. arXiv:2411.00178.</li>
+                        <li>Vats A. và cs. Evaluating clinical diversity and plausibility of synthetic capsule endoscopic images. Scientific Reports 2023.</li>
+                        <li>GazeVaLM: AI đa phương thức chấm độ thật của ảnh X-quang tổng hợp. arXiv:2604.11653, 2026.</li>
+                        <li>Wang W. và cs. TartanAir: a dataset to push the limits of visual SLAM. IROS 2020.</li>
+                        <li>HQColon: phân đoạn đại tràng từ CT ACRIN 6664, có bác sĩ X-quang kiểm tra. Scientific Data 13:199, 2026.</li>
+                        <li>FaBiAN v2: MRI não thai nhi tổng hợp. Scientific Data 2025.</li>
+                        <li>Bobrow T.L. và cs. Colonoscopy 3D video dataset with paired depth from 2D-3D registration (C3VD). Medical Image Analysis 2023.</li>
+                        <li>Yang L. và cs. Depth Anything V2. NeurIPS 2024.</li>
+                        <li>Ozyoruk K.B. và cs. EndoSLAM dataset and an unsupervised monocular visual odometry and depth estimation approach for endoscopic videos. Medical Image Analysis 2021.</li>
+                        <li>Liu R. và cs. PolypSense3D: a multi-source benchmark dataset for depth-aware polyp size measurement in endoscopy. NeurIPS 2025 (Datasets &amp; Benchmarks).</li>
+                        <li>Morlana J., Tardós J.D., Montiel J.M.M. ColonMapper: topological mapping and localization for colonoscopy. ICRA 2024.</li>
+                        <li>Keetha N. và cs. AnyLoc: towards universal visual place recognition. IEEE RA-L 2023.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ─── KẾT ─── -->
+            <section class="title-slide">
+                <h1>Xin cảm ơn thầy</h1>
+                <p class="title-sub">Nguyễn Hải Toàn</p>
+                <p class="title-contact">
+                    <a href="mailto:nguyenhaitoan@vnu.edu.vn">nguyenhaitoan@vnu.edu.vn</a>
+                </p>
+                <p class="mini-note">Ảnh: REAL-Colon (CC BY 4.0) · RealSynCol (Zenodo 19705803, CC BY 4.0) · SimCol3D (CC BY-NC-SA 4.0)</p>
+            </section>
+
+            <div class="footer">
+                Nguyễn Hải Toàn · Báo cáo tiến độ · Kiểm chứng bộ dữ liệu
+            </div>
+        </div>
+    </div>
+
+    <script src="revealjs/dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/math/math.js"></script>
+    <script>
+        document.querySelectorAll(".img-slot img").forEach(function (img) {
+            var mark = function () { img.closest(".img-slot").classList.add("is-empty"); };
+            if (img.complete && img.naturalWidth === 0) mark();
+            img.addEventListener("error", mark);
+        });
+
+        Reveal.initialize({
+            controlsLayout: "edges",
+            slideNumber: true,
+            hashOneBasedIndex: true,
+            hash: true,
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX],
+        });
+    </script>
+</body>
+
+</html>
