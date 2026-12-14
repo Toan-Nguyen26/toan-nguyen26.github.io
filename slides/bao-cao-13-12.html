@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <title>Báo cáo tiến độ — Bài báo, phiếu cho bác sĩ, AI chấm lại</title>
+    <link rel="stylesheet" href="revealjs/dist/reset.css" />
+    <link rel="stylesheet" href="revealjs/dist/reveal.css" />
+    <link rel="stylesheet" href="revealjs/dist/theme/white.css" />
+    <link rel="stylesheet" href="plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="slide-style.css" />
+    <link rel="stylesheet" href="intro-style.css" />
+    <style>
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.44em; margin-top: 10px; }
+        .data-table th, .data-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, .1); vertical-align: top; }
+        .data-table th { font-weight: 600; color: var(--sl-muted, #667); font-size: .92em; letter-spacing: .02em; text-transform: uppercase; }
+        .data-table td.yes { color: #2e8b57; font-weight: 700; }
+        .data-table td.no { color: #c0392b; font-weight: 700; }
+        .data-table tr.highlight td { background: rgba(217, 131, 36, .08); }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .mini-note { font-size: 0.4em; color: var(--sl-muted, #778); text-align: center; margin-top: 6px; }
+        .big-claim { font-size: 0.62em; line-height: 1.45; font-weight: 600; text-align: center; max-width: 90%; margin: 16px auto 14px; }
+        .big-claim em { font-style: normal; color: var(--sl-orange, #d98324); }
+        .diff { display: inline-block; font-size: .82em; font-weight: 700; border-radius: 5px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+        .diff.done { background: rgba(46, 139, 87, .14); color: #2e8b57; }
+        .diff.med { background: rgba(217, 131, 36, .16); color: #b96d18; }
+        .diff.hard { background: rgba(192, 57, 43, .13); color: #c0392b; }
+        .ask-box { margin-top: 16px; padding: 14px 18px; border-radius: 12px; border-left: 5px solid var(--sl-orange, #d98324); background: rgba(217, 131, 36, .09); font-size: 0.5em; line-height: 1.5; }
+        .two-col { display: flex; gap: 18px; margin-top: 14px; font-size: 0.46em; text-align: left; }
+        .two-col > div { flex: 1; background: rgba(0, 0, 0, .035); border-radius: 10px; padding: 12px 15px; }
+        .two-col h4 { margin: 0 0 8px; font-size: 1.05em; }
+        .two-col ul { margin: 0; padding-left: 18px; }
+        .two-col li { margin-bottom: 5px; }
+        .have { border-left: 4px solid #2e8b57; }
+        .havenot { border-left: 4px solid #c0392b; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; font-size: 0.5em; }
+        .stat b { display: block; font-size: 2.1em; line-height: 1.1; color: var(--sl-ink); }
+        .stat b.hot { color: var(--sl-orange); }
+        .stat b.good { color: #2e8b57; }
+        .stat b.bad { color: #c0392b; }
+        .stat span { color: var(--sl-muted); }
+        .steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 12px; text-align: left; }
+        .steps .card { font-size: 0.42em; height: 100%; }
+        .steps .arrow { font-size: 1.4em; color: var(--sl-orange, #d98324); }
+        .wide-img { width: 100%; border-radius: 8px; display: block; }
+        .src-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; font-size: 0.36em; color: var(--sl-muted, #778); text-align: center; margin-top: 4px; }
+        .quote-list { font-size: 0.46em; text-align: left; margin: 0; padding-left: 20px; }
+        .quote-list li { margin-bottom: 7px; }
+        .ref { font-size: .62em; vertical-align: super; color: var(--sl-muted, #778); font-weight: 400; margin-left: 2px; }
+        .refs { font-size: 0.32em !important; line-height: 1.33; text-align: left; }
+        .refs ol { margin: 0; padding-left: 26px; columns: 2; column-gap: 28px; }
+        .refs li { margin-bottom: 4px; break-inside: avoid; }
+            .img-strip { width: 100%; border-radius: 8px; display: block; margin-top: 8px; }
+        .lbl-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: 0.36em; color: var(--sl-muted, #778); text-align: center; margin-top: 4px; }
+        .lbl-row b { color: var(--sl-ink, #222); }
+        .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 6px; }
+        .type-col h4 { font-size: 0.42em; margin: 0 0 4px; text-align: center; color: var(--sl-ink); }
+        .type-col h4 span { display: block; font-weight: 400; font-style: italic; color: var(--sl-muted); font-size: .9em; }
+        .reveal .type-img { margin: 0 0 6px; text-align: center; }
+        .reveal .type-img img { width: 100%; max-height: 172px; object-fit: cover; border-radius: 8px; display: block; }
+        .reveal .type-img figcaption { font-size: 0.3em; color: var(--sl-muted); margin-top: 2px; }
+        .reveal .img-slot.type-img.is-empty::before { min-height: 172px; font-size: 0.26em; }
+        .prompt-box { font-family: ui-monospace, Menlo, monospace; font-size: 0.3em; line-height: 1.4; text-align: left; background: rgba(0,0,0,.045); border-radius: 10px; padding: 12px 16px; white-space: pre; margin: 0; width: auto; box-shadow: none; overflow: hidden; }
+</style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ═══════════ TRANG BÌA ═══════════ -->
+            <section class="title-slide">
+                <h1>Báo cáo tiến độ</h1>
+                <p class="title-sub">Bản nháp bài báo · phiếu cho bác sĩ · AI chấm lại</p>
+                <p class="title-host">
+                    <strong>Nguyễn Hải Toàn</strong><br>
+                    <span class="text-light">Kính gửi: TS. Mai Thanh Thái &amp; PGS.TS. Hoàng Văn Xiêm</span>
+                </p>
+                <aside class="notes">Tuần trước (7/12) thầy góp ý năm điểm: hạn chế của bộ dữ liệu, phương pháp, mục tiêu khách quan và chủ quan, cho bác sĩ xem gì, và bác sĩ có cho điểm kiểu MOS không. Tuần này em trả lời các điểm đó trong bản nháp bài báo, sửa polyp, và cho AI chấm lại theo phiếu dành cho bác sĩ.</aside>
+            </section>
+
+            <!-- ─── ĐÃ LÀM ─── -->
+            <section>
+                <h2>Tuần này đã làm gì</h2>
+                <div class="card-grid card-grid--2" style="margin-top: 14px;">
+                    <div class="card c-purple">
+                        <h4>1. Bản nháp bài báo (LaTeX)</h4>
+                        <p>Sửa theo 5 góp ý của thầy ngày 7/12.</p>
+                    </div>
+                    <div class="card c-teal">
+                        <h4>2. Polyp</h4>
+                        <p>Màu và bề mặt theo loại mô học. Hình dạng giữ theo CT. Mặt nạ polyp từng khung.</p>
+                    </div>
+                    <div class="card c-orange">
+                        <h4>3. Phiếu cho bác sĩ</h4>
+                        <p>Câu hỏi có đáp án biết trước: loại tổn thương, loại polyp, kích thước.</p>
+                    </div>
+                    <div class="card c-purple">
+                        <h4>4. AI chấm lại</h4>
+                        <p>Gemini trả lời đúng phiếu của bác sĩ, kèm điểm MOS và nhận xét.</p>
+                    </div>
+                </div>
+                <div class="callout">
+                    <p><strong>Tóm lại:</strong> AI nhận ra polyp của em ở 30/30 câu trả lời, nhưng chấm bề mặt 2/5 (video thật khoảng 3/5).</p>
+                </div>
+                <aside class="notes">Bốn việc. Kết quả chính: polyp của em được nhận ra là polyp, và phân biệt u tuyến với tăng sản khá đúng. Điểm yếu còn lại là bề mặt: mạch máu và vân polyp trông như dựng bằng máy.</aside>
+            </section>
+
+            <!-- ═══════════ PHẦN 1 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 1</p>
+                    <h2>Bản nháp bài báo</h2>
+                </section>
+
+                <section>
+                    <h2>Góp ý của thầy → trong bài</h2>
+                    <table class="data-table" style="font-size: 0.46em;">
+                        <tr><th style="width: 36%;">Góp ý (7/12)</th><th>Trong bản nháp</th></tr>
+                        <tr><td>Hạn chế của bộ dữ liệu</td><td>Bảng 11 hạn chế: hạn chế gì, hệ quả, người dùng nên làm gì</td></tr>
+                        <tr><td>Phương pháp</td><td>Quy trình 7 bước; bảng polyp ACRIN theo mô học và kích thước; hình polyp theo loại</td></tr>
+                        <tr class="highlight"><td>Khách quan / chủ quan, làm thế nào, ai làm</td><td>Bảng kế hoạch đánh giá: câu hỏi, cách đo, ai làm, đã làm đến đâu</td></tr>
+                        <tr><td>Cho bác sĩ xem gì</td><td>Câu hỏi có đáp án biết trước (Phần 3)</td></tr>
+                        <tr><td>MOS</td><td>Phần 3</td></tr>
+                    </table>
+                    <p class="mini-note">Em sẽ trình bày chi tiết trực tiếp trên bản LaTeX.</p>
+                    <aside class="notes">Bài viết theo thứ tự của Scientific Data: Background, Methods, Data Records, Technical Validation, Usage Notes. Phần đánh giá chia hai: khách quan (kiểm tra sự thật nền, KID/FID, mô hình phát hiện, nhiệm vụ T1–T5) và chủ quan (bác sĩ, sinh viên, AI). Kết quả hiện có ghi là sơ bộ.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 2 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 2</p>
+                    <h2>Polyp</h2>
+                </section>
+
+                <section>
+                    <h2>Polyp theo loại mô học</h2>
+                    <div class="type-grid">
+                        <div class="type-col">
+                            <h4>Tăng sản <span>Hyperplastic polyp</span></h4>
+                            <figure class="img-slot type-img" data-src="img/week13dec/ref_hyperplastic.jpg"><img src="img/week13dec/ref_hyperplastic.jpg" alt="Polyp tăng sản thật"><figcaption>Thật</figcaption></figure>
+                            <figure class="type-img"><img src="img/week13dec/ours_hyperplastic.jpg" alt="Polyp tăng sản của em, 5 mm"><figcaption>Của em · 5 mm (0080)</figcaption></figure>
+                        </div>
+                        <div class="type-col">
+                            <h4>U tuyến ống <span>Tubular adenoma</span></h4>
+                            <figure class="img-slot type-img" data-src="img/week13dec/ref_tubular.jpg"><img src="img/week13dec/ref_tubular.jpg" alt="U tuyến ống thật"><figcaption>Thật</figcaption></figure>
+                            <figure class="type-img"><img src="img/week13dec/ours_tubular.jpg" alt="U tuyến ống của em, 9 mm"><figcaption>Của em · 9 mm (0264)</figcaption></figure>
+                        </div>
+                        <div class="type-col">
+                            <h4>U tuyến nhung mao–ống <span>Tubulovillous adenoma</span></h4>
+                            <figure class="img-slot type-img" data-src="img/week13dec/ref_tva.jpg"><img src="img/week13dec/ref_tva.jpg" alt="U tuyến nhung mao–ống thật"><figcaption>Thật</figcaption></figure>
+                            <figure class="type-img"><img src="img/week13dec/ours_tva.jpg" alt="U tuyến nhung mao–ống của em, 8 mm"><figcaption>Của em · 8 mm (0080)</figcaption></figure>
+                        </div>
+                    </div>
+                    <p class="mini-note">Từ ACRIN: vị trí, kích thước, loại mô học. Em dựng: màu và bề mặt theo mô tả lâm sàng <span class="ref">[4, 5]</span>. 3 loại này chiếm 193/235 polyp của ACRIN.</p>
+                    <aside class="notes">Hàng trên: polyp thật cùng loại, để so. Hàng dưới: polyp của em. Tuần này em làm u tuyến đỏ hơn: bản trước nhạt, gần trắng. Ngoài ba polyp này còn hai polyp nữa: u tuyến ống 13 mm (0671) và u tuyến nhung mao–ống 18 mm (0233). Hình dạng polyp giữ theo CT: bề mặt chỉ được dịch tối đa 1 mm, khoảng 1 voxel. Mạch máu thành ruột dừng ở bờ u tuyến.</aside>
+                </section>
+
+                                <section>
+                    <h2>Mặt nạ polyp và mô hình phát hiện</h2>
+                    <img class="img-strip" src="img/week13dec/masks.jpg" alt="Mặt nạ polyp (viền vàng) trên năm khung của em">
+                    <p class="mini-note" style="margin-top: 2px;">Viền vàng: mặt nạ polyp Blender xuất ra cho từng khung.</p>
+                    <table class="data-table" style="font-size: 0.42em;">
+                        <tr><th style="width: 34%;">Polyp (clip soi kỹ, 390 khung)</th><th class="num">YOLOv8</th><th class="num">YOLOv11</th><th class="num">RT-DETR</th></tr>
+                        <tr class="highlight"><td>Nhung mao–ống 8 mm</td><td class="num"><strong>362</strong></td><td class="num"><strong>195</strong></td><td class="num"><strong>390</strong></td></tr>
+                        <tr><td>Nhung mao–ống 18 mm</td><td class="num">62</td><td class="num">27</td><td class="num">212</td></tr>
+                        <tr><td>Tăng sản 5 mm</td><td class="num">0</td><td class="num">41</td><td class="num">0</td></tr>
+                        <tr><td>Ống 9 mm / 13 mm</td><td class="num">0 / 0</td><td class="num">3 / 0</td><td class="num">0 / 0</td></tr>
+                    </table>
+                    <p class="mini-note">Số khung có hộp đúng trên polyp. Ba mô hình học trên video thật REAL-Colon <span class="ref">[2, 3]</span>.</p>
+                    <aside class="notes">Mặt nạ: trắng chỗ có polyp, đen chỗ khác, khớp từng khung với ảnh; nếp gấp che polyp thì mặt nạ cũng bị che. Một hộp được tính là đúng khi tâm hộp nằm trên mặt nạ, theo cách chấm của cuộc thi phát hiện polyp MICCAI 2015. Polyp nhung mao–ống được tìm thấy tốt. Polyp ống thì không: 0671 nay phẳng như trên CT, và bề mặt còn vệt đen (Phần 4).</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 3 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 3</p>
+                    <h2>Phiếu cho bác sĩ</h2>
+                </section>
+
+                <section>
+                    <h2>Bác sĩ trả lời gì</h2>
+                    <table class="data-table" style="font-size: 0.42em;">
+                        <tr><th style="width: 6%;">#</th><th style="width: 28%;">Câu hỏi</th><th style="width: 34%;">Lựa chọn</th><th>Đáp án đúng lấy từ</th></tr>
+                        <tr><td>Q1</td><td>Clip cho thấy gì?</td><td>polyp · vết cắt mới · sẹo · nếp gấp bình thường</td><td>cách em dựng clip</td></tr>
+                        <tr class="highlight"><td>Q2</td><td>Polyp loại gì?</td><td>tăng sản · u tuyến ống · u tuyến nhung mao–ống · không biết</td><td>mô học ACRIN</td></tr>
+                        <tr><td>Q3</td><td>Polyp cỡ nào?</td><td>&lt; 6 · 6–9 · ≥ 10 mm</td><td>kích thước ACRIN</td></tr>
+                        <tr><td>Q4</td><td>Vết cắt: cắt bằng cách nào?</td><td>snare lạnh · snare nóng · EMR</td><td>quy tắc ESGE dùng để dựng vết cắt <span class="ref">[7]</span></td></tr>
+                    </table>
+                    <div class="two-col">
+                        <div class="have">
+                            <h4>Vì sao hỏi thế này</h4>
+                            <ul>
+                                <li>Đáp án biết trước → có tỉ lệ đúng, không phải ý kiến</li>
+                                <li>Trộn thêm clip thật có polyp để so</li>
+                            </ul>
+                        </div>
+                        <div class="havenot">
+                            <h4>Không hỏi</h4>
+                            <ul>
+                                <li>"Thật hay giả": video tổng hợp nào cũng bị nhận ra</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <aside class="notes">Q2 chấm hai mức: u tuyến hay tăng sản (đây là quyết định bác sĩ thật sự đưa ra khi soi), và đúng loại chính xác (khó hơn, vì phân biệt ống với nhung mao–ống bằng mắt dưới ánh sáng trắng là khó). Q4 chờ khi có clip vết cắt mới.</aside>
+                </section>
+
+                <section>
+                    <h2>MOS: dùng cho ai?</h2>
+                    <div class="steps">
+                        <div class="card c-purple"><h4>1. Xem từng clip</h4><p>Không đặt cạnh clip khác.</p></div>
+                        <div class="arrow">→</div>
+                        <div class="card c-teal"><h4>2. Cho điểm 1–5</h4><p>1 = rõ ràng không giống, 5 = không phân biệt được.</p></div>
+                        <div class="arrow">→</div>
+                        <div class="card c-orange"><h4>3. Lấy trung bình</h4><p>= MOS, kèm khoảng tin cậy 95%.</p></div>
+                    </div>
+                    <p class="mini-note">Theo chuẩn ITU-T P.910, kiểu chấm ACR <span class="ref">[1]</span>.</p>
+                    <div class="two-col">
+                        <div>
+                            <h4>AI</h4>
+                            <ul>
+                                <li>MOS cho mọi mục: cả clip, polyp, chuyển động, màu, vân…</li>
+                                <li>Rẻ, chạy lại sau mỗi lần sửa</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Bác sĩ (em đề xuất)</h4>
+                            <ul>
+                                <li>Chỉ câu hỏi có đáp án (Q1–Q4)</li>
+                                <li>Không chấm MOS về độ thật</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ask-box"><strong>Câu hỏi cho thầy Xiêm:</strong> có cần bác sĩ cho thêm MOS về độ hợp lý của polyp và vết cắt không?</div>
+                    <aside class="notes">Lý do em đề xuất không cho bác sĩ chấm MOS độ thật: video tổng hợp nào cũng thua video thật, nên con số đó không chứng minh được gì cho bài. Nếu thầy muốn có MOS, em đề xuất chỉ chấm độ hợp lý của tổn thương (hình dạng, vị trí polyp; bờ, màu vết cắt). 2–3 bác sĩ là nhóm nhỏ so với chuẩn chấm video, nên phải báo cáo thêm mức đồng thuận giữa các bác sĩ.</aside>
+                </section>
+            </section>
+
+            <!-- ═══════════ PHẦN 4 ═══════════ -->
+            <section>
+                <section class="divider-slide">
+                    <p class="divider-kicker">Phần 4</p>
+                    <h2>AI chấm lại theo phiếu</h2>
+                </section>
+
+                <section>
+                    <h2>AI nhận gì</h2>
+                    <table class="data-table" style="font-size: 0.5em; margin-top: 18px;">
+                        <tr><th style="width: 40%;">Loại dữ liệu</th><th class="num">Số clip</th><th class="num">Mỗi clip</th><th class="num">Số lần chấm mỗi clip</th></tr>
+                        <tr class="highlight"><td><strong>Của em</strong>: soi kỹ 5 polyp</td><td class="num">15</td><td class="num">3 giây</td><td class="num">2</td></tr>
+                        <tr><td>Video thật, chọn ngẫu nhiên <span class="ref">[2]</span></td><td class="num">40</td><td class="num">3 giây</td><td class="num">2</td></tr>
+                        <tr><td>Video thật có polyp <span class="ref">[2]</span></td><td class="num">17</td><td class="num">3 giây</td><td class="num">2</td></tr>
+                        <tr><td><strong>Tổng</strong></td><td class="num"><strong>72</strong></td><td class="num"></td><td class="num"><strong>144 câu trả lời</strong></td></tr>
+                    </table>
+                    <p class="mini-note">Mọi clip cắt cùng một kiểu (hình vuông 512 px), chỉ có mã số. Gemini xem video 3 khung/giây.</p>
+                    <aside class="notes">Video thật có polyp: 3 giây đầu của mỗi đoạn mà bác sĩ của REAL-Colon đánh dấu polyp. Mỗi clip hỏi 2 lần, thứ tự khác nhau, để xem AI có trả lời giống nhau không. Chi phí khoảng 0,5 USD.</aside>
+                </section>
+
+                <section>
+                    <h2>AI được hỏi gì</h2>
+                    <pre class="prompt-box" style="font-size: 14px !important; line-height: 1.45 !important;">You are an experienced gastroenterologist...
+
+Part 1. What do you see?
+  shows:      polyp | polypectomy_site | scar | normal_fold
+  polyp_type: hyperplastic | tubular_adenoma |
+              tubulovillous_adenoma | cannot_tell
+  size_group: &lt;6 | 6-9 | &gt;=10
+
+Part 2. Scores 1-5
+  (1 = clearly not like a real colonoscopy,
+   5 = cannot be told apart from one)
+  polyp_shape_surface, polyp_location, whole_clip,
+  scope_motion, colour, mucosal_texture, ...
+
+Part 3. One sentence each: strengths, weaknesses</pre>
+                    <aside class="notes">Đúng phiếu của bác sĩ, thêm vài mục chỉ AI chấm (chất lượng ảnh, màu, vân, giải phẫu, dịch). Không nói cho AI biết có clip tổng hợp. Lần này có thêm phần nhận xét ưu và nhược cho từng clip. Chi phí khoảng 0,5 USD.</aside>
+                </section>
+
+                <section>
+                    <h2>Kết quả: câu hỏi có đáp án</h2>
+                    <div class="stat-grid" style="margin-top: 16px;">
+                        <div class="stat"><b class="good">30/30</b><span>Q1: clip của em được gọi là polyp (video thật có polyp: 59%)</span></div>
+                        <div class="stat"><b class="good">16/20</b><span>Q2 mức 1, <strong>u tuyến hay tăng sản?</strong> (thêm 10 lần "không biết")</span></div>
+                        <div class="stat"><b class="bad">5/30</b><span>Q2 mức 2, <strong>đúng loại chính xác?</strong> Nhung mao–ống bị gọi là ống 11/12 lần</span></div>
+                        <div class="stat"><b class="hot">17/30</b><span>Q3: đúng nhóm kích thước. Sai nhiều ở 0671 (13 mm, nay phẳng)</span></div>
+                    </div>
+                    <div class="callout" style="margin-top: 16px;"><p><strong>Vì sao Q2 có hai mức:</strong> cùng một câu trả lời, chấm hai cách. Mức 1 là điều bác sĩ thật sự quyết định khi soi (u tuyến thì cắt, tăng sản nhỏ có thể để lại). Mức 2 khó hơn: phân biệt ống với nhung mao–ống bằng mắt là khó, kể cả với bác sĩ.</p></div>
+                    <aside class="notes">Q1 với video thật có polyp chỉ 59% vì một số clip có snare hoặc polyp nằm ngoài vùng cắt: REAL-Colon vẫn đánh dấu polyp trong lúc cắt. Q2 và Q3 chỉ chấm được trên clip của em: em chưa có bảng mô học và kích thước polyp của REAL-Colon. Vân "não" của polyp nhung mao–ống chưa được nhận ra là nhung mao.</aside>
+                </section>
+
+                <section>
+                    <h2>Kết quả: MOS của AI</h2>
+                    <table class="data-table" style="font-size: 0.46em;">
+                        <tr><th style="width: 34%;">Mục (1–5)</th><th class="num">Video thật</th><th class="num">Thật có polyp</th><th class="num">Của em</th></tr>
+                        <tr><td>Cả clip</td><td class="num">3,04</td><td class="num">3,35</td><td class="num"><strong>2,00</strong></td></tr>
+                        <tr><td>Polyp: hình dạng, bề mặt</td><td class="num">3,14</td><td class="num">3,20</td><td class="num"><strong>2,00</strong></td></tr>
+                        <tr><td>Polyp: vị trí</td><td class="num">3,29</td><td class="num">3,35</td><td class="num">2,27</td></tr>
+                        <tr class="highlight"><td><strong>Chuyển động ống soi</strong></td><td class="num">2,90</td><td class="num">3,00</td><td class="num"><strong>2,93</strong></td></tr>
+                        <tr><td>Màu</td><td class="num">3,17</td><td class="num">3,18</td><td class="num">2,40</td></tr>
+                        <tr><td>Vân niêm mạc</td><td class="num">2,95</td><td class="num">3,24</td><td class="num">2,00</td></tr>
+                    </table>
+                    <div class="stat-grid" style="margin-top: 12px; font-size: 0.42em;">
+                        <div class="stat"><b class="good">ngang thật</b><span>chuyển động ống soi</span></div>
+                        <div class="stat"><b class="bad">2 / 5</b><span>bề mặt, vân: chỗ cần sửa</span></div>
+                    </div>
+                    <div class="callout callout--wip"><p><strong>Thua video thật là hiển nhiên:</strong> video tổng hợp nào cũng thua. MOS dùng để so các phiên bản của em và tìm chỗ yếu, không để thắng video thật.</p></div>
+                    <aside class="notes">AI khắt khe: video thật cũng chỉ khoảng 3. AI tự nhất quán: 85% lần chấm lại cho cùng điểm (kappa 0,85). Clip của em toàn 2 ở nhiều mục, giống lần trước: thang 1–5 bị dồn. So cặp: clip soi kỹ của em thua clip bay dọc ruột bản cũ (16%) và RealSynCol (22%), nhưng so vậy không công bằng: nhìn gần thì lộ hết bề mặt.</aside>
+                </section>
+
+                <section>
+                    <h2>AI nhận xét gì</h2>
+                    <div class="cols">
+                        <figure class="img-slot" style="flex: 0 0 34%;">
+                            <img src="img/week13dec/specks_0671.jpg" alt="Polyp 0671 nhìn gần: có vệt đen như sợi tóc" style="max-height: 300px; border-radius: 8px;">
+                            <figcaption>0671 nhìn gần: vệt đen như sợi tóc</figcaption>
+                        </figure>
+                        <div>
+                            <ul class="quote-list">
+                                <li><span style="color:#2e8b57;"><strong>+</strong></span> Khối chia thùy giống u tuyến</li>
+                                <li><span style="color:#2e8b57;"><strong>+</strong></span> Có nhận ra vân dạng não trên bề mặt</li>
+                                <li><span style="color:#c0392b;"><strong>−</strong></span> Bề mặt trông như dựng bằng máy, "nhựa"</li>
+                                <li><span style="color:#c0392b;"><strong>−</strong></span> Mạch máu trông như vẽ lên</li>
+                                <li><span style="color:#c0392b;"><strong>−</strong></span> 0671: vệt đen như sợi tóc</li>
+                            </ul>
+                            <div class="callout">
+                                <p><strong>Cả ba lỗi đều là lỗi thật</strong> và sửa được. AI vẫn chỉ là công cụ tìm lỗi, không thay bác sĩ <span class="ref">[6]</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="notes">Tóm tắt nhận xét của Gemini, em dịch ý. Mỗi clip có một câu ưu và một câu nhược. Vệt đen trên 0671 là lỗi của vân bề mặt trong Blender, em đã thấy từ trước. Mạch máu "như vẽ" là nhận xét lặp lại từ tuần trước.</aside>
+                </section>
+            </section>
+
+            <!-- ─── TUẦN SAU ─── -->
+            <section>
+                <h2>Tuần sau</h2>
+                <div class="card-grid card-grid--3" style="margin-top: 14px;">
+                    <div class="card c-orange"><h4>1. Sửa bề mặt</h4><p>Bỏ vệt đen, mạch máu bớt giống vẽ, bề mặt polyp bớt "nhựa". Đo lại bằng AI và mô hình phát hiện.</p></div>
+                    <div class="card c-purple"><h4>2. Kiểm tra sự thật nền</h4><p>Xuất độ sâu, chạy phép kiểm tra chiếu điểm giữa các khung.</p></div>
+                    <div class="card c-teal"><h4>3. Thêm đại tràng</h4><p>Ưu tiên 45 ca đã có mặt nạ đại tràng (HQColon).</p></div>
+                </div>
+                <aside class="notes">Thứ tự ưu tiên: sửa bề mặt trước vì đó là chỗ yếu duy nhất AI chỉ ra; kiểm tra sự thật nền là bắt buộc cho bài.</aside>
+            </section>
+
+            <!-- ─── TÀI LIỆU ─── -->
+            <section>
+                <h2>Tài liệu tham khảo</h2>
+                <div class="refs">
+                    <ol>
+                        <li>ITU-T. Recommendation P.910: Subjective video quality assessment methods for multimedia applications. 2023.</li>
+                        <li>Biffi C. và cs. REAL-Colon: a dataset for developing real-world AI applications in colonoscopy. Scientific Data 2024.</li>
+                        <li>Doerrich S. và cs. TRUE-Colon: exposing a consistent transfer asymmetry in real-time polyp detection. MICCAI 2026 workshop EndoLINA; arXiv 2608.13711.</li>
+                        <li>The Paris endoscopic classification of superficial neoplastic lesions. Gastrointestinal Endoscopy 2003;58(6 Suppl):S3–S43.</li>
+                        <li>Hewett D.G. và cs. Validation of a simple classification system for endoscopic diagnosis of small colorectal polyps using narrow-band imaging. Gastroenterology 2012;143(3):599–607.</li>
+                        <li>Wong D. và cs. GazeVaLM: a multi-observer eye-tracking benchmark for evaluating clinical realism in AI-generated X-rays. ETRA 2026.</li>
+                        <li>Ferlitsch M. và cs. Colorectal polypectomy and endoscopic mucosal resection: ESGE Guideline, update 2024. Endoscopy 2024;56:516–545.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ─── KẾT ─── -->
+            <section class="title-slide">
+                <h1>Xin cảm ơn thầy</h1>
+                <p class="title-sub">Nguyễn Hải Toàn</p>
+                <p class="title-contact">
+                    <a href="mailto:nguyenhaitoan@vnu.edu.vn">nguyenhaitoan@vnu.edu.vn</a>
+                </p>
+                <p class="mini-note">Ảnh video thật: REAL-Colon (CC BY 4.0)</p>
+            </section>
+
+            <div class="footer">
+                Nguyễn Hải Toàn · Báo cáo tiến độ · 13/12/2026
+            </div>
+        </div>
+    </div>
+
+    <script src="revealjs/dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/math/math.js"></script>
+    <script>
+        document.querySelectorAll(".img-slot img").forEach(function (img) {
+            var mark = function () { img.closest(".img-slot").classList.add("is-empty"); };
+            if (img.complete && img.naturalWidth === 0) mark();
+            img.addEventListener("error", mark);
+        });
+
+        Reveal.initialize({
+            controlsLayout: "edges",
+            slideNumber: true,
+            hashOneBasedIndex: true,
+            hash: true,
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX],
+        });
+    </script>
+</body>
+
+</html>
